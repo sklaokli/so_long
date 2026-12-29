@@ -2,7 +2,9 @@
 
 42 Bangkok Rank 02 project — a 2D top-down tile game built in C with [MLX42](https://github.com/codam-coding-college/MLX42), featuring `.ber` map validation and flood-fill pathfinding.
 
-![so_long gameplay preview](assets/preview.png)
+<p align="center">
+  <img src="assets/preview.png" alt="so_long gameplay preview" />
+</p>
 
 ## Features
 
