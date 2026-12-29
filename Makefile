@@ -1,4 +1,5 @@
 NAME		= so_long
+BONUS_NAME	= so_long_bonus
 CC			= cc
 CFLAGS		= -Wall -Wextra -Werror -Wunreachable-code -Ofast
 RM			= rm -rf
@@ -6,65 +7,81 @@ RM			= rm -rf
 SRC_DIR		= src
 INC_DIR		= include
 BUILD_DIR	= build
-LIB_DIR		= lib/libft
-GNL_DIR		= lib/get_next_line
-MLX_DIR		= lib/MLX42
 
-LIBFT		= $(LIB_DIR)/libft
-GNL			= $(GNL_DIR)/get_next_line
+MLX_REPO	= https://github.com/codam-coding-college/MLX42.git
+MLX_TAG		= v2.4.1
+MLX_DIR		= lib/MLX42
 MLX_LIB		= $(MLX_DIR)/build/libmlx42.a
 MLX_FLAGS	= $(MLX_LIB) -ldl -lglfw -pthread -lm
 
-INC			= -I$(INC_DIR) -I$(LIB_DIR)/includes -I$(GNL_DIR)/includes -I$(MLX_DIR)/include
+INC			= -I$(INC_DIR) -I$(MLX_DIR)/include
+HEADERS		= $(addprefix $(INC_DIR)/, config.h types.h so_long.h)
+B_HEADERS	= $(HEADERS) $(INC_DIR)/so_long_bonus.h
 
-HEADERS		= $(addprefix $(INC_DIR)/, so_long.h config.h player.h map.h game.h)
+CORE_SRCS	= utils/mem.c \
+			  utils/str.c \
+			  utils/io.c \
+			  core/lifecycle.c \
+			  map/args.c \
+			  map/loader.c \
+			  map/validate.c \
+			  map/bfs.c \
+			  gfx/window.c \
+			  gfx/scene.c \
+			  game/move.c
 
-FILES		= main/main.c \
-			  parse/args.c \
-			  parse/reader.c \
-			  parse/validate.c \
-			  parse/flood_fill.c \
-			  render/window.c \
-			  render/draw.c \
-			  game/input.c \
-			  game/movement.c \
-			  utils/init.c \
-			  utils/cleanup.c
+MAND_SRCS	= $(CORE_SRCS) \
+			  mandatory/main.c \
+			  mandatory/hook.c
 
-OBJS		= $(addprefix $(BUILD_DIR)/, $(FILES:.c=.o))
+BONUS_SRCS	= $(CORE_SRCS) \
+			  bonus/main_bonus.c \
+			  bonus/hook_bonus.c \
+			  bonus/anim_bonus.c \
+			  bonus/hud_bonus.c \
+			  bonus/restart_bonus.c
+
+MAND_OBJS	= $(addprefix $(BUILD_DIR)/, $(MAND_SRCS:.c=.o))
+BONUS_OBJS	= $(addprefix $(BUILD_DIR)/, $(BONUS_SRCS:.c=.o))
 
 all: $(NAME)
 
-$(LIBFT):
-	@$(MAKE) -sC $(LIB_DIR)
+bonus: $(BONUS_NAME)
 
-$(GNL):
-	@$(MAKE) -sC $(GNL_DIR)
+$(MLX_DIR):
+	@mkdir -p $(dir $(MLX_DIR))
+	git clone --depth 1 --branch $(MLX_TAG) $(MLX_REPO) $(MLX_DIR)
 
-$(MLX_LIB):
+$(MLX_LIB): | $(MLX_DIR)
 	@cmake -S $(MLX_DIR) -B $(MLX_DIR)/build
 	@$(MAKE) -sC $(MLX_DIR)/build
 
-$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c $(HEADERS)
+$(BUILD_DIR)/bonus/%.o: $(SRC_DIR)/bonus/%.c $(B_HEADERS) | $(MLX_DIR)
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(INC) -c $< -o $@
 
-$(NAME): $(LIBFT) $(GNL) $(MLX_LIB) $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(GNL) $(MLX_FLAGS) -o $(NAME)
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c $(HEADERS) | $(MLX_DIR)
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $(INC) -c $< -o $@
+
+$(NAME): $(MLX_LIB) $(MAND_OBJS)
+	$(CC) $(CFLAGS) $(MAND_OBJS) $(MLX_FLAGS) -o $(NAME)
+
+$(BONUS_NAME): $(MLX_LIB) $(BONUS_OBJS)
+	$(CC) $(CFLAGS) $(BONUS_OBJS) $(MLX_FLAGS) -o $(BONUS_NAME)
 
 clean:
 	$(RM) $(BUILD_DIR)
-	@$(MAKE) -sC $(LIB_DIR) clean
-	@$(MAKE) -sC $(GNL_DIR) clean
 
 fclean: clean
-	$(RM) $(NAME) $(MLX_DIR)/build
-	@$(MAKE) -sC $(LIB_DIR) fclean
-	@$(MAKE) -sC $(GNL_DIR) fclean
+	$(RM) $(NAME) $(BONUS_NAME) $(MLX_DIR)/build
+
+distclean: fclean
+	$(RM) $(MLX_DIR)
 
 re: fclean all
 
-test: $(NAME)
+test: $(NAME) $(BONUS_NAME)
 	@./tests/test_maps.sh
 
-.PHONY: all clean fclean re test
+.PHONY: all bonus clean fclean distclean re test

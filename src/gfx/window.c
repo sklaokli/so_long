@@ -1,0 +1,62 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   window.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/30 01:25:00 by sklaokli          #+#    #+#             */
+/*   Updated: 2026/12/30 01:25:00 by sklaokli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "so_long.h"
+
+void	gfx_init_window(t_game *game, const char *title)
+{
+	game->gfx.mlx = mlx_init(game->map.width * TILE_SIZE,
+			game->map.height * TILE_SIZE, title, false);
+	if (!game->gfx.mlx)
+		game_die(game, ERR_MLX);
+	mlx_set_window_pos(game->gfx.mlx, 0, 0);
+}
+
+mlx_image_t	*gfx_load_image(t_game *game, const char *path)
+{
+	mlx_texture_t	*tex;
+	mlx_image_t		*img;
+
+	tex = mlx_load_png(path);
+	if (!tex)
+		game_die(game, ERR_TEXTURE);
+	img = mlx_texture_to_image(game->gfx.mlx, tex);
+	mlx_delete_texture(tex);
+	if (!img)
+		game_die(game, ERR_TEXTURE);
+	return (img);
+}
+
+int32_t	gfx_place(t_game *game, mlx_image_t *img, t_point pos, int32_t z)
+{
+	int32_t	idx;
+
+	idx = mlx_image_to_window(game->gfx.mlx, img,
+			pos.x * TILE_SIZE, pos.y * TILE_SIZE);
+	if (idx < 0)
+		game_die(game, ERR_IMAGE);
+	mlx_set_instance_depth(&img->instances[idx], z);
+	return (idx);
+}
+
+void	gfx_load_base_sprites(t_game *game)
+{
+	game->gfx.floor = gfx_load_image(game, SPR_FLOOR);
+	game->gfx.wall = gfx_load_image(game, SPR_WALL);
+	game->gfx.coin = gfx_load_image(game, SPR_COIN);
+	game->gfx.exit_closed = gfx_load_image(game, SPR_EXIT_CLOSED);
+	game->gfx.exit_open = gfx_load_image(game, SPR_EXIT_OPEN);
+	game->gfx.idle[DIR_UP] = gfx_load_image(game, SPR_IDLE_UP);
+	game->gfx.idle[DIR_DOWN] = gfx_load_image(game, SPR_IDLE_DOWN);
+	game->gfx.idle[DIR_LEFT] = gfx_load_image(game, SPR_IDLE_LEFT);
+	game->gfx.idle[DIR_RIGHT] = gfx_load_image(game, SPR_IDLE_RIGHT);
+}

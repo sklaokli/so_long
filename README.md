@@ -1,43 +1,49 @@
 # so_long
 
-42 Bangkok Rank 02 project — a 2D top-down tile game built in C with [MLX42](https://github.com/codam-coding-college/MLX42), featuring `.ber` map validation and flood-fill pathfinding.
+42 Bangkok Rank 02 project — a 2D top-down tile game written from scratch in strictly 42-Norm C with [MLX42](https://github.com/codam-coding-college/MLX42), zero external `libft`/`get_next_line` dependencies, fixed-layer GPU sprite instancing, and iterative BFS solvability validation.
 
 <p align="center">
   <img src="assets/preview.gif" alt="so_long gameplay preview" />
 </p>
 
-## Features
+## Highlights
 
-- **2D tile rendering** with directional player sprites and PNG textures via MLX42
-- **Map parser & validator** enforcing rectangular bounds, closed wall borders, valid tile characters, and required counts (`1` player, `1` exit, `>= 1` collectible)
-- **Flood-fill solvability check** (`src/parse/flood_fill.c`) verifying every collectible and the exit are reachable before the game launches
-- **Live move counter** printed to `stdout` on every valid step; exit unlocks once all collectibles are picked up
+- **Strict 42 Mandatory & Bonus split:** `make` builds `./so_long` (mandatory spec, shell move counter); `make bonus` builds `./so_long_bonus` (directional sprite animations, on-screen HUD, `R` level restart) — zero `#ifdef` hacks and zero relinking.
+- **Self-contained C codebase:** Minimal in-tree `src/utils/` helpers and a single-pass `read()` map loader (no vendored `libft` or `get_next_line`). `Makefile` auto-clones pinned `MLX42` (`v2.4.1`) on demand and cleans it with `make distclean`.
+- **Fixed-layer MLX42 rendering:** Floor, walls, collectibles, exit, and player sprites are placed once with explicit Z-layers. Moving the player or collecting coins updates/toggles existing instances in O(1) — zero sprite stacking.
+- **Iterative BFS path validation:** Verifies reachability of every collectible and the exit with a flat heap queue (zero recursion, zero stack-overflow risk).
 
 ## Project Structure
 
 ```text
 .
-├── include/          # Self-contained headers (config, player, map, game, so_long)
+├── include/
+│   ├── config.h          # Tile constants, 121x65 cap, asset paths, error messages
+│   ├── types.h           # Core structs (t_map, t_player, t_gfx, t_bfs, t_game)
+│   ├── so_long.h         # Shared & mandatory prototypes
+│   └── so_long_bonus.h   # Bonus prototypes (HUD, animations, restart)
 ├── src/
-│   ├── main/         # Entry point and game lifecycle orchestration
-│   ├── parse/        # CLI parsing, .ber reader, map validator, flood-fill check
-│   ├── render/       # MLX42 window/sprite initialization and tile rendering
-│   ├── game/         # Keyboard input hook and player movement/collision
-│   └── utils/        # State initialization and unified resource cleanup
-├── assets/           # Sprites and sample valid/invalid .ber maps
-├── lib/              # Vendored libft, get_next_line, and MLX42
-└── tests/            # Automated CLI and invalid-map validation suite
+│   ├── core/             # Game lifecycle (init, destroy, error exit)
+│   ├── map/              # CLI parsing, single-pass read() loader, validator, BFS
+│   ├── gfx/              # MLX42 window/sprite loader & fixed-layer scene manager
+│   ├── game/             # Shared movement, coin pickup, exit unlock, win check
+│   ├── mandatory/        # Mandatory entrypoint and key hook
+│   ├── bonus/            # Bonus entrypoint, key hook, animations, HUD, restart
+│   └── utils/            # Self-contained mem/str/io helpers
+├── assets/               # 32x32 PNG sprites and valid/invalid .ber maps
+└── tests/                # Automated CLI, invalid-map, and Valgrind test suite
 ```
 
 ## Controls
 
-| Key | Action |
-| :--- | :--- |
-| `W` / `↑` | Move up |
-| `S` / `↓` | Move down |
-| `A` / `←` | Move left |
-| `D` / `→` | Move right |
-| `ESC` | Close window and exit |
+| Key | Mandatory (`./so_long`) | Bonus (`./so_long_bonus`) |
+| :--- | :--- | :--- |
+| `W` / `↑` | Move up | Move up (animated) |
+| `S` / `↓` | Move down | Move down (animated) |
+| `A` / `←` | Move left | Move left (animated) |
+| `D` / `→` | Move right | Move right (animated) |
+| `R` | — | Restart level in place |
+| `ESC` | Close window and exit | Close window and exit |
 
 ## Map Format (`.ber`)
 
@@ -45,15 +51,11 @@
 | :---: | :--- |
 | `1` | Wall |
 | `0` | Empty floor |
-| `P` | Player starting position |
-| `C` | Collectible |
-| `E` | Exit (activates once all `C` are collected) |
-
-Sample valid and invalid maps live in `assets/maps/`.
+| `P` | Player starting position (exactly 1) |
+| `C` | Collectible (at least 1) |
+| `E` | Exit (exactly 1; walkable while locked, unlocks once all `C` are collected) |
 
 ## Prerequisites (Linux)
-
-Requires `cmake` and GLFW development headers to build vendored `lib/MLX42`:
 
 ```bash
 sudo apt install cmake libglfw3-dev
@@ -62,9 +64,12 @@ sudo apt install cmake libglfw3-dev
 ## Build & Usage
 
 ```bash
-make                                   # build ./so_long
-./so_long assets/maps/valids/<map>.ber # launch game
-make test                              # run map validation test suite
-make clean                             # remove build/ and library objects
-make fclean                            # remove build/, libraries, MLX42/build, and so_long
+make                                         # clone MLX42 if needed & build ./so_long
+make bonus                                   # build ./so_long_bonus
+./so_long assets/maps/valids/map_valid_0.ber
+./so_long_bonus assets/maps/valids/map_valid_0.ber
+make test                                    # run CLI, invalid-map & Valgrind suite
+make clean                                   # remove build/
+make fclean                                  # remove binaries, build/, and MLX42/build
+make distclean                               # also delete cloned lib/MLX42
 ```

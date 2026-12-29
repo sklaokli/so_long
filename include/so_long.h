@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/29 20:36:43 by sklaokli          #+#    #+#             */
-/*   Updated: 2026/12/30 01:10:00 by sklaokli         ###   ########.fr       */
+/*   Created: 2026/12/30 01:25:00 by sklaokli          #+#    #+#             */
+/*   Updated: 2026/12/30 01:25:00 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,34 +14,51 @@
 # define SO_LONG_H
 
 # include <fcntl.h>
-# include "libft.h"
-# include "get_next_line.h"
+# include <stdbool.h>
+# include <stdint.h>
+# include <stdlib.h>
+# include <unistd.h>
 # include "MLX42/MLX42.h"
 # include "config.h"
-# include "player.h"
-# include "map.h"
-# include "game.h"
-
-/* parse */
-void	parse_args(t_game *game, int argc, char *argv[]);
-void	read_map_file(t_game *game);
-void	build_grid(t_game *game);
-void	validate_map(t_game *game);
-void	validate_path(t_game *game);
-
-/* render */
-void	init_mlx(t_game *game);
-void	init_assets(t_game *game);
-void	draw_tile(mlx_t *mlx, mlx_image_t *image, t_point pos);
-void	render_map(t_game *game);
-
-/* game */
-void	key_hook(mlx_key_data_t keydata, void *param);
-void	move_player(t_game *game, ssize_t dx, ssize_t dy, mlx_image_t *sprite);
+# include "types.h"
 
 /* utils */
-void	init_game(t_game *game);
-void	destroy_game(t_game *game);
-void	exit_error(t_game *game, const char *reason);
+void		sl_bzero(void *dst, size_t n);
+void		*sl_calloc(size_t count, size_t size);
+void		*sl_memcpy(void *dst, const void *src, size_t n);
+void		sl_free_grid(char **grid);
+size_t		sl_strlen(const char *s);
+int			sl_strncmp(const char *s1, const char *s2, size_t n);
+const char	*sl_strrchr(const char *s, int c);
+char		*sl_substr(const char *s, size_t start, size_t len);
+char		*sl_append(char *dst, size_t dst_len, const char *src,
+				size_t src_len);
+void		sl_putstr_fd(const char *s, int fd);
+void		sl_putendl_fd(const char *s, int fd);
+void		sl_putnbr_fd(int32_t n, int fd);
+void		sl_itoa_buf(int32_t n, char *buf);
+
+/* core */
+void		game_init(t_game *game, bool bonus_mode);
+void		game_destroy(t_game *game);
+void		game_die(t_game *game, const char *reason);
+
+/* map */
+const char	*parse_args(t_game *game, int argc, char *argv[]);
+void		map_load(t_game *game, const char *path);
+void		map_validate(t_game *game);
+void		map_check_path(t_game *game);
+
+/* gfx */
+void		gfx_init_window(t_game *game, const char *title);
+mlx_image_t	*gfx_load_image(t_game *game, const char *path);
+int32_t		gfx_place(t_game *game, mlx_image_t *img, t_point pos, int32_t z);
+void		gfx_load_base_sprites(t_game *game);
+void		gfx_build_scene(t_game *game);
+void		gfx_sync_player(t_game *game);
+
+/* game */
+bool		game_try_move(t_game *game, t_dir dir);
+void		mandatory_key_hook(mlx_key_data_t key, void *param);
 
 #endif
