@@ -1,6 +1,10 @@
 build/
 obj/
 bin/
+so_long
+lib/libft/libft
+lib/get_next_line/get_next_line
+lib/MLX42/build/
 *.o
 *.a
 *.d

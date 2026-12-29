@@ -6,20 +6,14 @@
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 22:46:18 by sklaokli          #+#    #+#             */
-/*   Updated: 2025/01/10 00:50:53 by sklaokli         ###   ########.fr       */
+/*   Updated: 2026/12/30 01:10:00 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PLAYER_H
 # define PLAYER_H
 
-typedef enum e_direction
-{
-	UP,
-	DOWN,
-	LEFT,
-	RIGHT
-}	t_direction;
+# include <unistd.h>
 
 typedef struct s_point
 {

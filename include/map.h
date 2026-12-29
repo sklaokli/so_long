@@ -6,23 +6,26 @@
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 22:46:16 by sklaokli          #+#    #+#             */
-/*   Updated: 2025/01/10 20:38:31 by sklaokli         ###   ########.fr       */
+/*   Updated: 2026/12/30 01:10:00 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MAP_H
 # define MAP_H
 
-typedef struct s_source_mlx
+# include "MLX42/MLX42.h"
+# include "player.h"
+
+typedef struct s_sprite
 {
 	mlx_image_t		*image;
 	mlx_texture_t	*texture;
-}	t_source_mlx;
+}	t_sprite;
 
 typedef enum e_exit_status
 {
-	HIDDEN,
-	APPEAR
+	EXIT_HIDDEN,
+	EXIT_OPEN
 }	t_exit_status;
 
 typedef struct s_count
@@ -34,18 +37,18 @@ typedef struct s_count
 	ssize_t	player;
 }	t_count;
 
-typedef struct s_source
+typedef struct s_assets
 {
-	t_source_mlx	empty_space;
-	t_source_mlx	wall;
-	t_source_mlx	collectible;
-	t_source_mlx	exit_hidden;
-	t_source_mlx	exit_appear;
-	t_source_mlx	player_up;
-	t_source_mlx	player_down;
-	t_source_mlx	player_left;
-	t_source_mlx	player_right;
-}	t_source;
+	t_sprite	empty_space;
+	t_sprite	wall;
+	t_sprite	collectible;
+	t_sprite	exit_hidden;
+	t_sprite	exit_appear;
+	t_sprite	player_up;
+	t_sprite	player_down;
+	t_sprite	player_left;
+	t_sprite	player_right;
+}	t_assets;
 
 typedef struct s_object
 {
@@ -54,25 +57,13 @@ typedef struct s_object
 	t_exit_status	exit_status;
 }	t_object;
 
-typedef enum e_map_status
-{
-	UNDEFINED_PARAMETER,
-	NON_RECTANGULAR,
-	INCORRECT_BORDER,
-	MISSING_OBJECT,
-	EXCESSIVE_OBJECT,
-	OBJECT_BLOCKED,
-	VALID_MAP
-}	t_map_status;
-
 typedef struct s_map
 {
-	char			**grid;
-	char			**tab;
-	ssize_t			width;
-	ssize_t			height;
-	t_object		object;
-	t_map_status	status;
+	char		**grid;
+	char		**tab;
+	ssize_t		width;
+	ssize_t		height;
+	t_object	object;
 }	t_map;
 
 #endif
