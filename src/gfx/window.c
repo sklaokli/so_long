@@ -12,13 +12,15 @@
 
 #include "so_long.h"
 
-void	gfx_init_window(t_game *game)
+void	gfx_init_window(t_game *game, int32_t width, int32_t height)
 {
-	game->gfx.mlx = mlx_init(game->map.width * TILE_SIZE,
-			game->map.height * TILE_SIZE, GAME_TITLE, false);
+	game->gfx.win_w = width;
+	game->gfx.win_h = height;
+	game->gfx.mlx = mlx_init(width, height, GAME_TITLE, false);
 	if (!game->gfx.mlx)
 		game_die(game, ERR_MLX);
 	mlx_set_window_pos(game->gfx.mlx, 0, 0);
+	gfx_rebuild_backdrop(game);
 }
 
 mlx_image_t	*gfx_load_image(t_game *game, const char *path)
@@ -41,7 +43,8 @@ int32_t	gfx_place(t_game *game, mlx_image_t *img, t_point pos, int32_t z)
 	int32_t	idx;
 
 	idx = mlx_image_to_window(game->gfx.mlx, img,
-			pos.x * TILE_SIZE, pos.y * TILE_SIZE);
+			game->gfx.offset.x + pos.x * TILE_SIZE,
+			game->gfx.offset.y + pos.y * TILE_SIZE);
 	if (idx < 0)
 		game_die(game, ERR_IMAGE);
 	mlx_set_instance_depth(&img->instances[idx], z);

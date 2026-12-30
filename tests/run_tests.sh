@@ -46,7 +46,6 @@ printf '11111\n1PCE1\n11111\n\n' > "$TMP_TRAIL_NL"
 printf '1111111\n1P0X1C1\n10001E1\n1111111\n' > "$TMP_ENEMY_BLK"
 
 echo "=== CLI & edge cases ==="
-check_reject "no args" "Usage:"
 check_reject "too many args" "Usage:" a.ber b.ber
 check_reject "empty arg" "Usage:" ""
 check_reject "bare .ber" ".ber extension" ".ber"

@@ -69,10 +69,12 @@ static void	sync_enemies(t_game *game, double t)
 	i = 0;
 	while (i < game->map.enemies)
 	{
-		px = (int32_t)((game->enemies[i].prev.x + (game->enemies[i].pos.x
-						- game->enemies[i].prev.x) * t) * TILE_SIZE);
-		py = (int32_t)((game->enemies[i].prev.y + (game->enemies[i].pos.y
-						- game->enemies[i].prev.y) * t) * TILE_SIZE);
+		px = game->gfx.offset.x + (int32_t)((game->enemies[i].prev.x
+					+ (game->enemies[i].pos.x - game->enemies[i].prev.x) * t)
+				* TILE_SIZE);
+		py = game->gfx.offset.y + (int32_t)((game->enemies[i].prev.y
+					+ (game->enemies[i].pos.y - game->enemies[i].prev.y) * t)
+				* TILE_SIZE);
 		f = 0;
 		while (f < 4)
 		{
@@ -96,12 +98,12 @@ bool	enemy_check_hit(t_game *game)
 		if (game->enemies[i].pos.x == game->player.pos.x
 			&& game->enemies[i].pos.y == game->player.pos.y)
 		{
-			game->lost = true;
+			game->state = STATE_LOSE;
 			sl_putstr_fd("Moves: ", STDOUT_FILENO);
 			sl_putnbr_fd(game->player.moves, STDOUT_FILENO);
 			sl_putendl_fd("", STDOUT_FILENO);
 			sl_putendl_fd("Game Over! Caught by an enemy.", STDOUT_FILENO);
-			mlx_close_window(game->gfx.mlx);
+			hud_update(game);
 			return (true);
 		}
 		i++;
@@ -114,7 +116,7 @@ void	enemy_update(t_game *game)
 	int32_t	i;
 	double	t;
 
-	if (game->map.enemies <= 0 || game->won || game->lost)
+	if (game->map.enemies <= 0 || game->state != STATE_PLAYING)
 		return ;
 	game->enemy_anim_timer += game->gfx.mlx->delta_time;
 	if (game->enemy_anim_timer >= ENEMY_ANIM_TIME)

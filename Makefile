@@ -21,6 +21,7 @@ SRCS		= main.c \
 			  map/loader.c \
 			  map/validate.c \
 			  map/bfs.c \
+			  gfx/backdrop.c \
 			  gfx/window.c \
 			  gfx/scene.c \
 			  gfx/coin.c \
@@ -30,6 +31,8 @@ SRCS		= main.c \
 			  game/move.c \
 			  game/loop.c \
 			  game/restart.c \
+			  menu/levels.c \
+			  menu/menu.c \
 			  enemy/init.c \
 			  enemy/patrol.c \
 			  utils/mem.c \
@@ -69,4 +72,9 @@ re: fclean all
 test: $(NAME)
 	@./tests/run_tests.sh
 
-.PHONY: all clean fclean distclean re test
+leak: $(NAME)
+	valgrind --leak-check=full --show-leak-kinds=all \
+		--errors-for-leak-kinds=all --suppressions=tests/valgrind.supp \
+		./$(NAME) $(MAP)
+
+.PHONY: all clean fclean distclean re test leak

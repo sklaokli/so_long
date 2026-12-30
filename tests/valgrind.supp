@@ -1,0 +1,217 @@
+# Valgrind suppressions for external Linux GUI / Wayland / OpenGL / GLFW stacks.
+# Never suppresses allocations originating from so_long or MLX42.
+
+{
+   glfw_init_and_window
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libglfw.so*
+}
+{
+   glfw_mem_errors
+   Memcheck:Cond
+   ...
+   obj:*/libglfw.so*
+}
+{
+   glfw_value8
+   Memcheck:Value8
+   ...
+   obj:*/libglfw.so*
+}
+{
+   glfw_addr
+   Memcheck:Addr8
+   ...
+   obj:*/libglfw.so*
+}
+{
+   libdecor_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libdecor*
+}
+{
+   gtk_gdk_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libg*k-3.so*
+}
+{
+   glib_gobject_gio_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libg*lib-2.0.so*
+}
+{
+   gobject_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libgobject-2.0.so*
+}
+{
+   gio_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libgio-2.0.so*
+}
+{
+   fontconfig_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libfontconfig.so*
+}
+{
+   harfbuzz_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libharfbuzz*.so*
+}
+{
+   freetype_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libfreetype*.so*
+}
+{
+   pango_cairo_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libpango*.so*
+}
+{
+   cairo_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libcairo*.so*
+}
+{
+   wayland_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libwayland*.so*
+}
+{
+   opengl_egl_mesa_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libEGL*.so*
+}
+{
+   opengl_gl_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libGL*.so*
+}
+{
+   mesa_gallium_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libgallium*.so*
+}
+{
+   mesa_llvm_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libLLVM*.so*
+}
+{
+   x11_xcb_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libX11*.so*
+}
+{
+   xcb_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libxcb*.so*
+}
+{
+   dbus_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libdbus*.so*
+}
+{
+   dlopen_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   fun:_dl_open
+}
+{
+   dl_catch_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   fun:_dl_catch_exception
+}
+{
+   glycin_nss_fd_errors
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libglycin*.so*
+}
+{
+   pixbuf_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libgdk_pixbuf*.so*
+}
+{
+   xkb_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libxkb*.so*
+}
+{
+   drm_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libdrm*.so*
+}
+{
+   expat_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libexpat*.so*
+}
+{
+   nss_leaks
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   obj:*/libnss*.so*
+}
+{
+   pthread_create_driver_threads
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   fun:start_thread
+}

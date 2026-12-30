@@ -71,20 +71,24 @@ void	gfx_build_scene(t_game *game)
 void	gfx_sync_player_px(t_game *game, t_point px, int32_t frame)
 {
 	int32_t	d;
+	int32_t	sx;
+	int32_t	sy;
 	bool	match;
 
+	sx = game->gfx.offset.x + px.x;
+	sy = game->gfx.offset.y + px.y;
 	d = 0;
 	while (d < 4)
 	{
 		match = (d == (int32_t)game->player.dir);
-		game->gfx.idle[d]->instances[0].x = px.x;
-		game->gfx.idle[d]->instances[0].y = px.y;
+		game->gfx.idle[d]->instances[0].x = sx;
+		game->gfx.idle[d]->instances[0].y = sy;
 		game->gfx.idle[d]->instances[0].enabled = (match && frame == 0);
-		game->gfx.walk0[d]->instances[0].x = px.x;
-		game->gfx.walk0[d]->instances[0].y = px.y;
+		game->gfx.walk0[d]->instances[0].x = sx;
+		game->gfx.walk0[d]->instances[0].y = sy;
 		game->gfx.walk0[d]->instances[0].enabled = (match && frame == 1);
-		game->gfx.walk1[d]->instances[0].x = px.x;
-		game->gfx.walk1[d]->instances[0].y = px.y;
+		game->gfx.walk1[d]->instances[0].x = sx;
+		game->gfx.walk1[d]->instances[0].y = sy;
 		game->gfx.walk1[d]->instances[0].enabled = (match && frame == 2);
 		d++;
 	}

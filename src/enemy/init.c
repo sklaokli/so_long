@@ -88,7 +88,6 @@ void	enemy_reset(t_game *game)
 	game->enemy_step_timer = 0.0;
 	game->enemy_anim_timer = 0.0;
 	game->enemy_frame = 0;
-	game->lost = false;
 	i = 0;
 	while (i < game->map.enemies)
 	{
@@ -98,10 +97,10 @@ void	enemy_reset(t_game *game)
 		f = 0;
 		while (f < 4)
 		{
-			game->gfx.enemy[f]->instances[i].x = game->enemies[i].pos.x
-				* TILE_SIZE;
-			game->gfx.enemy[f]->instances[i].y = game->enemies[i].pos.y
-				* TILE_SIZE;
+			game->gfx.enemy[f]->instances[i].x = game->gfx.offset.x
+				+ game->enemies[i].pos.x * TILE_SIZE;
+			game->gfx.enemy[f]->instances[i].y = game->gfx.offset.y
+				+ game->enemies[i].pos.y * TILE_SIZE;
 			game->gfx.enemy[f]->instances[i].enabled = (f == 0);
 			f++;
 		}

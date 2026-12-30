@@ -6,7 +6,7 @@
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 01:25:00 by sklaokli          #+#    #+#             */
-/*   Updated: 2026/12/31 02:40:00 by sklaokli         ###   ########.fr       */
+/*   Updated: 2026/12/31 03:00:00 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,12 @@
 # define GAME_TITLE			"so_long"
 
 # define TILE_SIZE			32
+# define HUD_HEIGHT			32
+# define WIN_WIDTH			1120
+# define WIN_HEIGHT			576
+# define MIN_WIN_WIDTH		640
+# define LEVEL_COUNT		9
+# define MENU_MAX_LINES		14
 # define MAX_MAP_WIDTH		121
 # define MAX_MAP_HEIGHT		65
 # define READ_BUF_SIZE		4096
@@ -24,13 +30,14 @@
 # define ENEMY_STEP_TIME	0.34
 # define ENEMY_ANIM_TIME	0.11
 
-# define Z_FLOOR			0
-# define Z_WALL				1
-# define Z_EXIT				2
-# define Z_COIN				3
-# define Z_ENEMY			4
-# define Z_PLAYER			5
-# define Z_HUD				6
+# define Z_BG				0
+# define Z_FLOOR			1
+# define Z_WALL				2
+# define Z_EXIT				3
+# define Z_COIN				4
+# define Z_ENEMY			5
+# define Z_PLAYER			6
+# define Z_HUD				7
 
 # define TILE_EMPTY			'0'
 # define TILE_WALL			'1'
@@ -70,7 +77,7 @@
 # define SPR_ENEMY_3		"./textures/enemy/frame_3.png"
 
 # define ERR_PREFIX			"Error"
-# define ERR_ARGS			"Usage: ./so_long <map.ber>"
+# define ERR_ARGS			"Usage: ./so_long [map.ber]"
 # define ERR_EXT			"Map file must have a valid .ber extension"
 # define ERR_OPEN			"Failed to open map file"
 # define ERR_READ			"Failed to read map file"

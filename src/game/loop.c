@@ -6,7 +6,7 @@
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 02:45:00 by sklaokli          #+#    #+#             */
-/*   Updated: 2026/12/31 02:45:00 by sklaokli         ###   ########.fr       */
+/*   Updated: 2026/12/31 03:00:00 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,9 +53,9 @@ static void	update_player_glide(t_game *game)
 		game->player.prev = game->player.pos;
 	}
 	if (held_dir(game->gfx.mlx, &dir) && game_try_move(game, dir))
-		if (!game->won && !enemy_check_hit(game))
+		if (game->state == STATE_PLAYING && !enemy_check_hit(game))
 			hud_update(game);
-	if (game->player.glide_t >= 1.0)
+	if (game->player.glide_t >= 1.0 && game->state == STATE_PLAYING)
 		gfx_sync_player(game);
 }
 
@@ -64,7 +64,7 @@ void	game_loop_hook(void *param)
 	t_game	*game;
 
 	game = param;
-	if (game->won || game->lost)
+	if (game->state != STATE_PLAYING)
 		return ;
 	update_player_glide(game);
 	coin_anim_update(game);

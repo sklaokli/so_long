@@ -52,12 +52,15 @@ static void	check_win(t_game *game)
 	if (game->player.pos.x == game->map.exit_pos.x
 		&& game->player.pos.y == game->map.exit_pos.y)
 	{
-		game->won = true;
+		game->state = STATE_WIN;
+		if (game->level_idx >= 0 && game->level_idx < LEVEL_COUNT)
+			game->cleared[game->level_idx] = true;
 		sl_putstr_fd("Moves: ", STDOUT_FILENO);
 		sl_putnbr_fd(game->player.moves, STDOUT_FILENO);
 		sl_putendl_fd("", STDOUT_FILENO);
 		sl_putendl_fd("You've won!", STDOUT_FILENO);
-		mlx_close_window(game->gfx.mlx);
+		gfx_sync_player(game);
+		hud_update(game);
 	}
 }
 

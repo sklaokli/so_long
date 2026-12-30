@@ -11,7 +11,7 @@
 **so_long** is a 2D top-down tile game written from scratch in strictly 42-Norm C using [MLX42](https://github.com/codam-coding-college/MLX42). The player navigates a walled dungeon to collect every collectible (`C`), dodge patrolling enemies (`X`), and reach the exit (`E`) in as few moves as possible.
 
 ### Key Technical Choices
-- **Unified `./so_long` executable:** `make` builds a single `./so_long` binary featuring smooth 60 FPS tile gliding, 3-frame directional knight animations, 4-frame floating/sparkling collectibles, 4-frame patrolling enemies with lose condition, live on-screen HUD, and `R` in-place restart.
+- **Unified `./so_long` executable with Campaign Menu:** Launching `./so_long` with no arguments opens an in-window **Level Select Menu** (9 curated levels, session `[x]` completion tracking, seamless `[Enter]` next-level transitions without closing the window, and dedicated 32px HUD bar). Launching `./so_long <map.ber>` still jumps directly into any custom `.ber` level.
 - **Self-contained C codebase:** Minimal in-tree helpers in `src/utils/` and a single-pass `read()` map loader (no vendored `libft` or `get_next_line`). `Makefile` auto-clones pinned `MLX42` (`v2.4.1`) on demand and cleans it via `make distclean`.
 - **Fixed-layer GPU instancing:** Floor, walls, collectibles, exit, enemies, and player sprites are placed once at startup across explicit Z-layers. Moving actors or collecting items updates/toggles existing instances in O(1) without stacking new images.
 - **Iterative BFS path validation:** Verifies reachability of every collectible and the exit using a flat heap queue (zero recursion, zero stack-overflow risk).
@@ -29,14 +29,14 @@
 │   ├── types.h           # Core structs (t_map, t_enemy, t_player, t_gfx, t_bfs, t_game)
 │   └── so_long.h         # Module prototypes
 ├── maps/
-│   ├── valid/            # Standard .ber levels (01_minimal..08_massive)
-│   ├── bonus/            # Enemy-patrol .ber levels (01_intro_hall..06_citadel_vault)
+│   ├── levels/           # Playable .ber levels (01_minimal..14_massive)
 │   └── invalid/          # Error-handling & BFS regression fixtures
 ├── src/
-│   ├── main.c            # Entrypoint and game startup
+│   ├── main.c            # Entrypoint (campaign menu or custom map launch)
 │   ├── map/              # args.c, loader.c, validate.c, bfs.c
-│   ├── gfx/              # window.c, scene.c, coin.c, hud.c
+│   ├── gfx/              # backdrop.c, window.c, scene.c, coin.c, hud.c
 │   ├── game/             # lifecycle.c, input.c, move.c, loop.c, restart.c
+│   ├── menu/             # levels.c, menu.c
 │   ├── enemy/            # init.c, patrol.c
 │   └── utils/            # io.c, mem.c, str.c
 ├── textures/
@@ -45,7 +45,8 @@
 │   ├── player/           # idle_*, walk0_*, walk1_* for up/down/left/right
 │   └── enemy/            # frame_{0..3}.png (4-frame bouncing patrol sprite)
 └── tests/
-    └── run_tests.sh      # Automated CLI, invalid-map, and Valgrind test suite
+    ├── run_tests.sh      # Automated CLI, invalid-map, and Valgrind test suite
+    └── valgrind.supp     # Valgrind suppressions for Linux GLFW/GTK/Mesa drivers
 ```
 
 ### Map Format (`.ber`)
@@ -74,6 +75,7 @@ sudo apt update && sudo apt install cmake libglfw3-dev
 ```bash
 make            # auto-clone MLX42 (v2.4.1) if missing & build ./so_long
 make test       # run CLI, invalid-map & Valgrind test suite
+make leak       # run live Valgrind check (optionally MAP=maps/levels/08_intro_hall.ber)
 make clean      # remove build/
 make fclean     # remove ./so_long, build/, and lib/MLX42/build
 make distclean  # also remove cloned lib/MLX42
@@ -82,20 +84,19 @@ make distclean  # also remove cloned lib/MLX42
 ### Execution
 
 ```bash
-./so_long maps/valid/03_basic.ber
-./so_long maps/bonus/01_intro_hall.ber
-./so_long maps/bonus/06_citadel_vault.ber
+./so_long                                  # open interactive 9-level Campaign Menu
+./so_long maps/levels/03_basic.ber         # launch any level directly
+./so_long maps/levels/13_citadel_vault.ber
 ```
 
 ### Controls
 
 | Key | Action |
 | :--- | :--- |
-| `W` / `↑` | Move up (tap or hold for smooth glide) |
-| `S` / `↓` | Move down |
-| `A` / `←` | Move left |
-| `D` / `→` | Move right |
-| `R` | Restart level in place |
+| `W`/`S`/`A`/`D` or Arrows | Move player (in-game) / navigate levels (in menu) |
+| `Enter` / `Space` | Start selected level (menu) / advance to next level (on clear) |
+| `R` | Restart / retry current level in place |
+| `M` | Return to Level Select Menu |
 | `ESC` / Window `×` | Close window and exit cleanly |
 
 ## Resources

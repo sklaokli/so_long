@@ -34,6 +34,7 @@ static void	restore_coins(t_game *game)
 void	game_restart(t_game *game)
 {
 	restore_coins(game);
+	game->state = STATE_PLAYING;
 	game->exit_unlocked = false;
 	game->gfx.exit_closed->instances[0].enabled = true;
 	game->gfx.exit_open->instances[0].enabled = false;
