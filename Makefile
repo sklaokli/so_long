@@ -5,6 +5,7 @@ CFLAGS		= -Wall -Wextra -Werror -Wunreachable-code -fno-builtin -Ofast
 RM			= rm -rf
 
 SRC_DIR		= src
+BONUS_DIR	= src_bonus
 INC_DIR		= include
 BUILD_DIR	= build
 
@@ -35,23 +36,23 @@ MAND_SRCS	= $(CORE_SRCS) \
 			  game/input.c \
 			  game/move.c
 
-BONUS_SRCS	= $(CORE_SRCS) \
-			  bonus/main_bonus.c \
-			  bonus/backdrop_bonus.c \
-			  bonus/sprites_bonus.c \
-			  bonus/coin_bonus.c \
-			  bonus/hud_bonus.c \
-			  bonus/move_bonus.c \
-			  bonus/input_bonus.c \
-			  bonus/loop_bonus.c \
-			  bonus/restart_bonus.c \
-			  bonus/enemy_init_bonus.c \
-			  bonus/enemy_bonus.c \
-			  bonus/levels_bonus.c \
-			  bonus/menu_bonus.c
+BONUS_ONLY	= main_bonus.c \
+			  backdrop_bonus.c \
+			  sprites_bonus.c \
+			  coin_bonus.c \
+			  hud_bonus.c \
+			  move_bonus.c \
+			  input_bonus.c \
+			  loop_bonus.c \
+			  restart_bonus.c \
+			  enemy_init_bonus.c \
+			  enemy_bonus.c \
+			  levels_bonus.c \
+			  menu_bonus.c
 
+CORE_OBJS	= $(addprefix $(BUILD_DIR)/, $(CORE_SRCS:.c=.o))
 MAND_OBJS	= $(addprefix $(BUILD_DIR)/, $(MAND_SRCS:.c=.o))
-BONUS_OBJS	= $(addprefix $(BUILD_DIR)/, $(BONUS_SRCS:.c=.o))
+BONUS_OBJS	= $(CORE_OBJS) $(addprefix $(BUILD_DIR)/bonus/, $(BONUS_ONLY:.c=.o))
 
 all: $(NAME)
 
@@ -66,7 +67,7 @@ $(MLX_LIB): $(MLX_HDR)
 	@cmake -S $(MLX_DIR) -B $(MLX_DIR)/build
 	@$(MAKE) -sC $(MLX_DIR)/build
 
-$(BUILD_DIR)/bonus/%.o: $(SRC_DIR)/bonus/%.c $(B_HEADERS) | $(MLX_HDR)
+$(BUILD_DIR)/bonus/%.o: $(BONUS_DIR)/%.c $(B_HEADERS) | $(MLX_HDR)
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(INC) -c $< -o $@
 
