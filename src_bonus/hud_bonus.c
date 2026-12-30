@@ -79,7 +79,7 @@ void	hud_update(t_game *game)
 	pos = 0;
 	text[0] = '\0';
 	if (game->state == STATE_MENU)
-		buf_cat(text, &pos, "SO LONG   |   Campaign Mode (9 Levels)");
+		buf_cat(text, &pos, "STARBOUND KNIGHT   |   Campaign Mode (9 Levels)");
 	else if (game->state == STATE_PLAYING)
 		format_playing(game, text, &pos);
 	else

@@ -13,8 +13,8 @@
 #ifndef CONFIG_H
 # define CONFIG_H
 
-# define GAME_TITLE			"so_long"
-# define GAME_TITLE_BONUS	"so_long (bonus)"
+# define GAME_TITLE			"Starbound Knight"
+# define GAME_TITLE_BONUS	"Starbound Knight (Bonus)"
 
 # define TILE_SIZE			32
 # define HUD_HEIGHT			32

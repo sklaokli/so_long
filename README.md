@@ -1,14 +1,14 @@
 *This project has been created as part of the 42 curriculum by sklaokli.*
 
-# so_long
+# Starbound Knight (`so_long`)
 
 <p align="center">
-  <img src="docs/preview.gif" alt="so_long gameplay preview" />
+  <img src="docs/preview.gif" alt="Starbound Knight (so_long) gameplay preview" />
 </p>
 
 ## Description
 
-**so_long** is a 2D top-down tile game written from scratch in strictly 42-Norm C using [MLX42](https://github.com/codam-coding-college/MLX42). The player navigates a walled dungeon to collect every collectible (`C`) and reach the exit (`E`) in as few moves as possible.
+**Starbound Knight** (`so_long`) is a 2D top-down tile game written from scratch in strictly 42-Norm C using [MLX42](https://github.com/codam-coding-college/MLX42). The player navigates a walled dungeon to collect every collectible (`C`) and reach the exit (`E`) in as few moves as possible.
 
 ### Key Technical Choices
 - **Strict 42 Mandatory & Bonus separation:**

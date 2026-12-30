@@ -50,9 +50,9 @@ void	menu_render_text(t_game *game)
 	int32_t	i;
 
 	menu_clear_text(game);
-	pos.x = 395;
+	pos.x = 340;
 	pos.y = 76;
-	put_line(game, 0, "===  SO LONG  ::  SELECT LEVEL  ===", pos);
+	put_line(game, 0, "===  STARBOUND KNIGHT  ::  SELECT LEVEL  ===", pos);
 	pos.x = 400;
 	i = 0;
 	while (i < LEVEL_COUNT)
@@ -86,11 +86,11 @@ static void	draw_menu_decor(t_game *game)
 				gfx_place(game, game->gfx.wall, p, Z_WALL);
 	}
 	p.y = 2;
-	p.x = 10;
+	p.x = 8;
 	gfx_place(game, game->gfx.idle[DIR_DOWN], p, Z_PLAYER);
-	p.x = 11;
+	p.x = 9;
 	gfx_place(game, game->gfx.coin, p, Z_COIN);
-	p.x = 24;
+	p.x = 25;
 	gfx_place(game, game->gfx.enemy[0], p, Z_ENEMY);
 }
 
