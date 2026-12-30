@@ -35,8 +35,10 @@ check_reject() {
 TMPDIR_BER=$(mktemp -d /tmp/so_long_dir.XXXXXX.ber)
 TMP_EMPTY=$(mktemp /tmp/so_long_empty.XXXXXX.ber)
 TMP_TRAIL_NL=$(mktemp /tmp/so_long_trail.XXXXXX.ber)
-trap 'rm -rf "$TMPDIR_BER" "$TMP_EMPTY" "$TMP_TRAIL_NL"' EXIT
+TMP_BONUS_BLK=$(mktemp /tmp/so_long_bonus_blk.XXXXXX.ber)
+trap 'rm -rf "$TMPDIR_BER" "$TMP_EMPTY" "$TMP_TRAIL_NL" "$TMP_BONUS_BLK"' EXIT
 printf '11111\n1PCE1\n11111\n\n' > "$TMP_TRAIL_NL"
+printf '1111111\n1P0X1C1\n10001E1\n1111111\n' > "$TMP_BONUS_BLK"
 
 for BIN in ./so_long ./so_long_bonus; do
 	if [ ! -x "$BIN" ]; then
@@ -56,26 +58,33 @@ for BIN in ./so_long ./so_long_bonus; do
 	check_reject "$BIN" "empty file" "empty" "$TMP_EMPTY"
 	check_reject "$BIN" "trailing blank line" "rectangular" "$TMP_TRAIL_NL"
 
-	echo "=== Testing $BIN: invalid maps (assets/maps/invalids/) ==="
-	for map in assets/maps/invalids/*; do
+	echo "=== Testing $BIN: invalid maps (maps/invalid/) ==="
+	for map in maps/invalid/*; do
 		check_reject "$BIN" "$(basename "$map")" "" "$map"
 	done
 
 	echo "=== Testing $BIN: BFS & relative ./ path regressions ==="
-	check_reject "$BIN" "./ blocked collectible" "unreachable" "./assets/maps/invalids/map-collectible-blocked.ber"
-	check_reject "$BIN" "./ blocked exit" "unreachable" "./assets/maps/invalids/map-exit-blocked.ber"
-	check_reject "$BIN" "./ trapped player" "unreachable" "./assets/maps/invalids/map-player-trapped.ber"
+	check_reject "$BIN" "./ blocked collectible" "unreachable" "./maps/invalid/blocked_collectible.ber"
+	check_reject "$BIN" "./ blocked exit" "unreachable" "./maps/invalid/blocked_exit.ber"
+	check_reject "$BIN" "./ blocked player" "unreachable" "./maps/invalid/blocked_player.ber"
 done
+
+echo "=== Mandatory vs Bonus enemy ('X') rules ==="
+for map in maps/bonus/*.ber; do
+	check_reject "./so_long" "mandatory rejects $(basename "$map")" "invalid character" "$map"
+done
+check_reject "./so_long" "mandatory rejects blocked X map" "invalid character" "$TMP_BONUS_BLK"
+check_reject "./so_long_bonus" "bonus rejects blocked X map" "unreachable" "$TMP_BONUS_BLK"
 
 if command -v valgrind >/dev/null 2>&1; then
 	echo "=== Valgrind leak checks on error paths ==="
 	for BIN in ./so_long ./so_long_bonus; do
 		for map in \
-			"./assets/maps/invalids/map-empty-line2.ber" \
-			"./assets/maps/invalids/map-missing-W-1.ber" \
-			"./assets/maps/invalids/map-extra-parameter-1.ber" \
-			"./assets/maps/invalids/map-collectible-blocked.ber" \
-			"./assets/maps/invalids/map-invalid-big.ber"; do
+			"./maps/invalid/empty_line_2.ber" \
+			"./maps/invalid/missing_wall_1.ber" \
+			"./maps/invalid/invalid_char_1.ber" \
+			"./maps/invalid/blocked_collectible.ber" \
+			"./maps/invalid/invalid_big.ber"; do
 			vg_out=$(valgrind --leak-check=full --show-leak-kinds=all \
 				--errors-for-leak-kinds=all --error-exitcode=42 \
 				"$BIN" "$map" 2>&1 >/dev/null)

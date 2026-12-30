@@ -47,5 +47,6 @@ void	restart_level(t_game *game)
 	game->player.move_timer = 0.0;
 	game->player.is_moving = false;
 	gfx_sync_player(game);
+	enemy_reset(game);
 	hud_update(game);
 }

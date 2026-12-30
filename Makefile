@@ -21,25 +21,27 @@ B_HEADERS	= $(HEADERS) $(INC_DIR)/so_long_bonus.h
 CORE_SRCS	= utils/mem.c \
 			  utils/str.c \
 			  utils/io.c \
-			  core/lifecycle.c \
 			  map/args.c \
 			  map/loader.c \
 			  map/validate.c \
 			  map/bfs.c \
 			  gfx/window.c \
 			  gfx/scene.c \
+			  game/lifecycle.c \
 			  game/move.c
 
 MAND_SRCS	= $(CORE_SRCS) \
-			  mandatory/main.c \
-			  mandatory/hook.c
+			  main.c \
+			  game/input.c
 
 BONUS_SRCS	= $(CORE_SRCS) \
 			  bonus/main_bonus.c \
-			  bonus/hook_bonus.c \
+			  bonus/input_bonus.c \
 			  bonus/anim_bonus.c \
 			  bonus/hud_bonus.c \
-			  bonus/restart_bonus.c
+			  bonus/restart_bonus.c \
+			  bonus/enemy_init_bonus.c \
+			  bonus/enemy_bonus.c
 
 MAND_OBJS	= $(addprefix $(BUILD_DIR)/, $(MAND_SRCS:.c=.o))
 BONUS_OBJS	= $(addprefix $(BUILD_DIR)/, $(BONUS_SRCS:.c=.o))
@@ -82,6 +84,6 @@ distclean: fclean
 re: fclean all
 
 test: $(NAME) $(BONUS_NAME)
-	@./tests/test_maps.sh
+	@./tests/run_tests.sh
 
 .PHONY: all bonus clean fclean distclean re test

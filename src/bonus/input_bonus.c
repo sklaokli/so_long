@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   hook_bonus.c                                       :+:      :+:    :+:   */
+/*   input_bonus.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -48,7 +48,7 @@ void	bonus_key_hook(mlx_key_data_t key, void *param)
 	if (key_to_dir(key.key, &dir))
 	{
 		game->player.move_timer = MOVE_COOLDOWN;
-		if (game_try_move(game, dir) && !game->won)
+		if (game_try_move(game, dir) && !game->won && !enemy_check_hit(game))
 			hud_update(game);
 	}
 }

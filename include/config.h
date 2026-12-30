@@ -22,35 +22,42 @@
 # define READ_BUF_SIZE		4096
 # define MOVE_COOLDOWN		0.12
 # define ANIM_DURATION		0.07
+# define ENEMY_STEP_TIME	0.35
+# define ENEMY_ANIM_TIME	0.22
 
 # define Z_FLOOR			0
 # define Z_WALL				1
 # define Z_EXIT				2
 # define Z_COIN				3
-# define Z_PLAYER			4
-# define Z_HUD				5
+# define Z_ENEMY			4
+# define Z_PLAYER			5
+# define Z_HUD				6
 
 # define TILE_EMPTY			'0'
 # define TILE_WALL			'1'
 # define TILE_COIN			'C'
 # define TILE_EXIT			'E'
 # define TILE_PLAYER		'P'
+# define TILE_ENEMY			'X'
 
-# define SPR_FLOOR			"./assets/object/empty_space.png"
-# define SPR_WALL			"./assets/object/wall.png"
-# define SPR_COIN			"./assets/object/collectible.png"
-# define SPR_EXIT_CLOSED	"./assets/object/exit_hidden.png"
-# define SPR_EXIT_OPEN		"./assets/object/exit_appear.png"
+# define SPR_FLOOR			"./textures/tiles/floor.png"
+# define SPR_WALL			"./textures/tiles/wall.png"
+# define SPR_COIN			"./textures/tiles/collectible.png"
+# define SPR_EXIT_CLOSED	"./textures/tiles/exit_closed.png"
+# define SPR_EXIT_OPEN		"./textures/tiles/exit_open.png"
 
-# define SPR_IDLE_UP		"./assets/player/standing_up.png"
-# define SPR_IDLE_DOWN		"./assets/player/standing_down.png"
-# define SPR_IDLE_LEFT		"./assets/player/standing_left.png"
-# define SPR_IDLE_RIGHT		"./assets/player/standing_right.png"
+# define SPR_IDLE_UP		"./textures/player/idle_up.png"
+# define SPR_IDLE_DOWN		"./textures/player/idle_down.png"
+# define SPR_IDLE_LEFT		"./textures/player/idle_left.png"
+# define SPR_IDLE_RIGHT		"./textures/player/idle_right.png"
 
-# define SPR_MOVE_UP		"./assets/player/moving_up.png"
-# define SPR_MOVE_DOWN		"./assets/player/moving_down.png"
-# define SPR_MOVE_LEFT		"./assets/player/moving_left.png"
-# define SPR_MOVE_RIGHT		"./assets/player/moving_right.png"
+# define SPR_MOVE_UP		"./textures/player/move_up.png"
+# define SPR_MOVE_DOWN		"./textures/player/move_down.png"
+# define SPR_MOVE_LEFT		"./textures/player/move_left.png"
+# define SPR_MOVE_RIGHT		"./textures/player/move_right.png"
+
+# define SPR_ENEMY_0		"./textures/enemy/frame_0.png"
+# define SPR_ENEMY_1		"./textures/enemy/frame_1.png"
 
 # define ERR_PREFIX			"Error"
 # define ERR_ARGS			"Usage: ./so_long <map.ber>"

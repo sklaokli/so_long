@@ -40,9 +40,17 @@ typedef struct s_map
 	int32_t	coins;
 	int32_t	exits;
 	int32_t	players;
+	int32_t	enemies;
 	t_point	start;
 	t_point	exit_pos;
 }	t_map;
+
+typedef struct s_enemy
+{
+	t_point	start;
+	t_point	pos;
+	t_dir	dir;
+}	t_enemy;
 
 typedef struct s_player
 {
@@ -65,6 +73,7 @@ typedef struct s_gfx
 	mlx_image_t	*exit_open;
 	mlx_image_t	*idle[4];
 	mlx_image_t	*move[4];
+	mlx_image_t	*enemy[2];
 	mlx_image_t	*hud;
 }	t_gfx;
 
@@ -83,9 +92,14 @@ typedef struct s_game
 	t_map		map;
 	t_player	player;
 	t_gfx		gfx;
+	t_enemy		*enemies;
+	double		enemy_step_timer;
+	double		enemy_anim_timer;
+	int32_t		enemy_frame;
 	bool		exit_unlocked;
 	bool		bonus_mode;
 	bool		won;
+	bool		lost;
 }	t_game;
 
 #endif

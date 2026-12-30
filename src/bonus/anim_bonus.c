@@ -18,6 +18,8 @@ void	gfx_load_bonus_sprites(t_game *game)
 	game->gfx.move[DIR_DOWN] = gfx_load_image(game, SPR_MOVE_DOWN);
 	game->gfx.move[DIR_LEFT] = gfx_load_image(game, SPR_MOVE_LEFT);
 	game->gfx.move[DIR_RIGHT] = gfx_load_image(game, SPR_MOVE_RIGHT);
+	game->gfx.enemy[0] = gfx_load_image(game, SPR_ENEMY_0);
+	game->gfx.enemy[1] = gfx_load_image(game, SPR_ENEMY_1);
 }
 
 void	gfx_place_bonus_player(t_game *game)
@@ -65,7 +67,7 @@ static void	update_hold_move(t_game *game)
 	if (game->player.move_timer <= 0.0)
 	{
 		game->player.move_timer = MOVE_COOLDOWN;
-		if (game_try_move(game, dir) && !game->won)
+		if (game_try_move(game, dir) && !game->won && !enemy_check_hit(game))
 			hud_update(game);
 	}
 }
@@ -75,6 +77,8 @@ void	bonus_loop_hook(void *param)
 	t_game	*game;
 
 	game = param;
+	if (game->won || game->lost)
+		return ;
 	if (game->player.is_moving)
 	{
 		game->player.anim_timer -= game->gfx.mlx->delta_time;
@@ -86,4 +90,5 @@ void	bonus_loop_hook(void *param)
 		}
 	}
 	update_hold_move(game);
+	enemy_update(game);
 }

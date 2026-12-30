@@ -33,6 +33,7 @@ int	main(int argc, char *argv[])
 	gfx_load_bonus_sprites(&game);
 	gfx_build_scene(&game);
 	gfx_place_bonus_player(&game);
+	enemy_init(&game);
 	hud_update(&game);
 	mlx_key_hook(game.gfx.mlx, &bonus_key_hook, &game);
 	mlx_loop_hook(game.gfx.mlx, &bonus_loop_hook, &game);

@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   hook.c                                             :+:      :+:    :+:   */
+/*   lifecycle.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -12,34 +12,33 @@
 
 #include "so_long.h"
 
-static bool	key_to_dir(keys_t key, t_dir *dir)
+void	game_init(t_game *game, bool bonus_mode)
 {
-	if (key == MLX_KEY_W || key == MLX_KEY_UP)
-		*dir = DIR_UP;
-	else if (key == MLX_KEY_S || key == MLX_KEY_DOWN)
-		*dir = DIR_DOWN;
-	else if (key == MLX_KEY_A || key == MLX_KEY_LEFT)
-		*dir = DIR_LEFT;
-	else if (key == MLX_KEY_D || key == MLX_KEY_RIGHT)
-		*dir = DIR_RIGHT;
-	else
-		return (false);
-	return (true);
+	sl_bzero(game, sizeof(t_game));
+	game->player.dir = DIR_DOWN;
+	game->bonus_mode = bonus_mode;
 }
 
-void	mandatory_key_hook(mlx_key_data_t key, void *param)
+void	game_destroy(t_game *game)
 {
-	t_game	*game;
-	t_dir	dir;
-
-	game = param;
-	if (key.action != MLX_PRESS)
-		return ;
-	if (key.key == MLX_KEY_ESCAPE)
+	sl_free_grid(game->map.grid);
+	game->map.grid = NULL;
+	free(game->map.coin_idx);
+	game->map.coin_idx = NULL;
+	free(game->enemies);
+	game->enemies = NULL;
+	if (game->gfx.mlx)
 	{
-		mlx_close_window(game->gfx.mlx);
-		return ;
+		mlx_terminate(game->gfx.mlx);
+		game->gfx.mlx = NULL;
 	}
-	if (key_to_dir(key.key, &dir))
-		game_try_move(game, dir);
+}
+
+void	game_die(t_game *game, const char *reason)
+{
+	game_destroy(game);
+	sl_putendl_fd(ERR_PREFIX, STDERR_FILENO);
+	if (reason)
+		sl_putendl_fd(reason, STDERR_FILENO);
+	exit(EXIT_FAILURE);
 }

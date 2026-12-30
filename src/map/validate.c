@@ -39,6 +39,8 @@ static void	check_tile(t_game *game, t_point p)
 		game->map.start = p;
 		game->player.pos = p;
 	}
+	else if (tile == TILE_ENEMY && game->bonus_mode)
+		game->map.enemies++;
 	else
 		game_die(game, ERR_CHAR);
 }
