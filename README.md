@@ -13,7 +13,7 @@
 ### Key Technical Choices
 - **Strict 42 Mandatory & Bonus separation:**
   - `make` builds **`./so_long`** (mandatory spec only: requires `<map.ber>`, strictly accepts `0 1 C E P`, prints every move to `stdout`, closes cleanly on win / `ESC` / `×`).
-  - `make bonus` builds **`./so_long_bonus`** (all bonus code in `src_bonus/*_bonus.c` and `include/so_long_bonus.h`: patrolling `'X'` enemies with lose condition, 3-frame directional knight / 4-frame coin / 4-frame enemy animations, 60 FPS smooth tile gliding, live on-screen HUD, `R` restart, and an interactive 9-level Campaign Menu with seamless `[Enter]` next-level transitions).
+  - `make bonus` builds **`./so_long_bonus`** (all bonus code in `src_bonus/` and `include/so_long_bonus.h`: patrolling `'X'` enemies with lose condition, 3-frame directional knight / 4-frame coin / 4-frame enemy animations, 60 FPS smooth tile gliding, live on-screen HUD, `R` restart, and an interactive 9-level Campaign Menu with seamless `[Enter]` next-level transitions).
 - **Self-contained C codebase:** Minimal in-tree helpers in `src/utils/` and a single-pass `read()` map loader (no vendored `libft` or `get_next_line`). Compiled with `-fno-builtin` so only subject-allowed external functions appear in the binary. `Makefile` auto-clones pinned `MLX42` (`v2.4.1`) on demand and cleans it via `make distclean`.
 - **Fixed-layer GPU instancing:** Floor, walls, collectibles, exit, enemies, and player sprites are placed once at startup across explicit Z-layers. Moving actors or collecting items updates/toggles existing instances in O(1) without stacking new images.
 - **Iterative BFS path validation:** Verifies reachability of every collectible and the exit using a flat heap queue (zero recursion, zero stack-overflow risk).
@@ -38,8 +38,14 @@
 │   ├── gfx/              # window.c, scene.c
 │   ├── game/             # lifecycle.c, input.c, move.c
 │   └── utils/            # io.c, mem.c, str.c
-├── src_bonus/            # *_bonus.c (main, backdrop, sprites, coin, hud, move,
-│                         # input, loop, restart, enemy_init, enemy, levels, menu)
+├── src_bonus/
+│   ├── main.c            # Bonus entrypoint (Campaign Menu / direct map)
+│   ├── map/              # args.c, loader.c, validate.c, bfs.c
+│   ├── gfx/              # window.c, scene.c, backdrop.c, sprites.c, coin.c, hud.c
+│   ├── game/             # lifecycle.c, input.c, move.c, loop.c, restart.c
+│   ├── enemy/            # enemy_init.c, enemy.c
+│   ├── menu/             # levels.c, menu.c
+│   └── utils/            # io.c, mem.c, str.c
 ├── textures/
 │   ├── tiles/            # floor.png, wall.png, exit_closed.png, exit_open.png
 │   ├── collectible/      # frame_{0..3}.png (4-frame floating & sparkling star)

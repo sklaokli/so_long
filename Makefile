@@ -20,39 +20,46 @@ INC			= -I$(INC_DIR) -I$(MLX_DIR)/include
 HEADERS		= $(addprefix $(INC_DIR)/, config.h types.h so_long.h)
 B_HEADERS	= $(HEADERS) $(INC_DIR)/so_long_bonus.h
 
-CORE_SRCS	= map/args.c \
+MAND_SRCS	= main.c \
+			  map/args.c \
 			  map/loader.c \
 			  map/validate.c \
 			  map/bfs.c \
 			  gfx/window.c \
 			  gfx/scene.c \
 			  game/lifecycle.c \
+			  game/input.c \
+			  game/move.c \
 			  utils/mem.c \
 			  utils/str.c \
 			  utils/io.c
 
-MAND_SRCS	= $(CORE_SRCS) \
-			  main.c \
+BONUS_SRCS	= main.c \
+			  map/args.c \
+			  map/loader.c \
+			  map/validate.c \
+			  map/bfs.c \
+			  gfx/window.c \
+			  gfx/scene.c \
+			  gfx/backdrop.c \
+			  gfx/sprites.c \
+			  gfx/coin.c \
+			  gfx/hud.c \
+			  game/lifecycle.c \
 			  game/input.c \
-			  game/move.c
+			  game/move.c \
+			  game/loop.c \
+			  game/restart.c \
+			  enemy/enemy_init.c \
+			  enemy/enemy.c \
+			  menu/levels.c \
+			  menu/menu.c \
+			  utils/mem.c \
+			  utils/str.c \
+			  utils/io.c
 
-BONUS_ONLY	= main_bonus.c \
-			  backdrop_bonus.c \
-			  sprites_bonus.c \
-			  coin_bonus.c \
-			  hud_bonus.c \
-			  move_bonus.c \
-			  input_bonus.c \
-			  loop_bonus.c \
-			  restart_bonus.c \
-			  enemy_init_bonus.c \
-			  enemy_bonus.c \
-			  levels_bonus.c \
-			  menu_bonus.c
-
-CORE_OBJS	= $(addprefix $(BUILD_DIR)/, $(CORE_SRCS:.c=.o))
 MAND_OBJS	= $(addprefix $(BUILD_DIR)/, $(MAND_SRCS:.c=.o))
-BONUS_OBJS	= $(CORE_OBJS) $(addprefix $(BUILD_DIR)/bonus/, $(BONUS_ONLY:.c=.o))
+BONUS_OBJS	= $(addprefix $(BUILD_DIR)/bonus/, $(BONUS_SRCS:.c=.o))
 
 all: $(NAME)
 
