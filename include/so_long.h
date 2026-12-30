@@ -39,7 +39,7 @@ void		sl_putnbr_fd(int32_t n, int fd);
 void		sl_itoa_buf(int32_t n, char *buf);
 
 /* map */
-const char	*parse_args(t_game *game, int argc, char *argv[]);
+const char	*parse_args(t_game *game, int argc, char **argv);
 void		map_load(t_game *game, const char *path);
 void		map_validate(t_game *game);
 void		map_check_path(t_game *game);

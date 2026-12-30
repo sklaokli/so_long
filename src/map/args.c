@@ -29,7 +29,7 @@ static bool	has_ber_ext(const char *path)
 	return (sl_strncmp(ext, ".ber", 5) == 0);
 }
 
-const char	*parse_args(t_game *game, int argc, char *argv[])
+const char	*parse_args(t_game *game, int argc, char **argv)
 {
 	if (argc != 2 || !argv[1] || !argv[1][0])
 		game_die(game, ERR_ARGS);

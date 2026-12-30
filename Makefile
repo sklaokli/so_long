@@ -10,6 +10,7 @@ BUILD_DIR	= build
 MLX_REPO	= https://github.com/codam-coding-college/MLX42.git
 MLX_TAG		= v2.4.1
 MLX_DIR		= lib/MLX42
+MLX_HDR		= $(MLX_DIR)/include/MLX42/MLX42.h
 MLX_LIB		= $(MLX_DIR)/build/libmlx42.a
 MLX_FLAGS	= $(MLX_LIB) -ldl -lglfw -pthread -lm
 
@@ -43,15 +44,16 @@ OBJS		= $(addprefix $(BUILD_DIR)/, $(SRCS:.c=.o))
 
 all: $(NAME)
 
-$(MLX_DIR):
+$(MLX_HDR):
+	@$(RM) $(MLX_DIR)
 	@mkdir -p $(dir $(MLX_DIR))
 	git clone --depth 1 --branch $(MLX_TAG) $(MLX_REPO) $(MLX_DIR)
 
-$(MLX_LIB): | $(MLX_DIR)
+$(MLX_LIB): $(MLX_HDR)
 	@cmake -S $(MLX_DIR) -B $(MLX_DIR)/build
 	@$(MAKE) -sC $(MLX_DIR)/build
 
-$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c $(HEADERS) | $(MLX_DIR)
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c $(HEADERS) | $(MLX_HDR)
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(INC) -c $< -o $@
 

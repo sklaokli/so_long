@@ -12,7 +12,7 @@
 
 #include "so_long.h"
 
-static void	start_custom_map(t_game *game, int argc, char *argv[])
+static void	start_custom_map(t_game *game, int argc, char **argv)
 {
 	const char	*path;
 	int32_t		w;
@@ -39,7 +39,7 @@ static void	start_custom_map(t_game *game, int argc, char *argv[])
 	hud_update(game);
 }
 
-int	main(int argc, char *argv[])
+int	main(int argc, char **argv)
 {
 	t_game	game;
 
