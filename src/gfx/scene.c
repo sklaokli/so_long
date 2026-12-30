@@ -6,7 +6,7 @@
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 01:25:00 by sklaokli          #+#    #+#             */
-/*   Updated: 2026/12/31 02:45:00 by sklaokli         ###   ########.fr       */
+/*   Updated: 2026/12/31 04:10:00 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,10 +42,6 @@ static void	place_actors(t_game *game)
 		idx = gfx_place(game, game->gfx.idle[d], game->player.pos, Z_PLAYER);
 		game->gfx.idle[d]->instances[idx].enabled
 			= (d == (int32_t)game->player.dir);
-		idx = gfx_place(game, game->gfx.walk0[d], game->player.pos, Z_PLAYER);
-		game->gfx.walk0[d]->instances[idx].enabled = false;
-		idx = gfx_place(game, game->gfx.walk1[d], game->player.pos, Z_PLAYER);
-		game->gfx.walk1[d]->instances[idx].enabled = false;
 		d++;
 	}
 }
@@ -68,6 +64,15 @@ void	gfx_build_scene(t_game *game)
 	place_actors(game);
 }
 
+static void	sync_one(mlx_image_t *img, int32_t sx, int32_t sy, bool show)
+{
+	if (!img)
+		return ;
+	img->instances[0].x = sx;
+	img->instances[0].y = sy;
+	img->instances[0].enabled = show;
+}
+
 void	gfx_sync_player_px(t_game *game, t_point px, int32_t frame)
 {
 	int32_t	d;
@@ -81,24 +86,9 @@ void	gfx_sync_player_px(t_game *game, t_point px, int32_t frame)
 	while (d < 4)
 	{
 		match = (d == (int32_t)game->player.dir);
-		game->gfx.idle[d]->instances[0].x = sx;
-		game->gfx.idle[d]->instances[0].y = sy;
-		game->gfx.idle[d]->instances[0].enabled = (match && frame == 0);
-		game->gfx.walk0[d]->instances[0].x = sx;
-		game->gfx.walk0[d]->instances[0].y = sy;
-		game->gfx.walk0[d]->instances[0].enabled = (match && frame == 1);
-		game->gfx.walk1[d]->instances[0].x = sx;
-		game->gfx.walk1[d]->instances[0].y = sy;
-		game->gfx.walk1[d]->instances[0].enabled = (match && frame == 2);
+		sync_one(game->gfx.idle[d], sx, sy, match && frame == 0);
+		sync_one(game->gfx.walk0[d], sx, sy, match && frame == 1);
+		sync_one(game->gfx.walk1[d], sx, sy, match && frame == 2);
 		d++;
 	}
-}
-
-void	gfx_sync_player(t_game *game)
-{
-	t_point	px;
-
-	px.x = game->player.pos.x * TILE_SIZE;
-	px.y = game->player.pos.y * TILE_SIZE;
-	gfx_sync_player_px(game, px, 0);
 }

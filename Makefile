@@ -1,6 +1,7 @@
 NAME		= so_long
+BONUS_NAME	= so_long_bonus
 CC			= cc
-CFLAGS		= -Wall -Wextra -Werror -Wunreachable-code -Ofast
+CFLAGS		= -Wall -Wextra -Werror -Wunreachable-code -fno-builtin -Ofast
 RM			= rm -rf
 
 SRC_DIR		= src
@@ -16,33 +17,45 @@ MLX_FLAGS	= $(MLX_LIB) -ldl -lglfw -pthread -lm
 
 INC			= -I$(INC_DIR) -I$(MLX_DIR)/include
 HEADERS		= $(addprefix $(INC_DIR)/, config.h types.h so_long.h)
+B_HEADERS	= $(HEADERS) $(INC_DIR)/so_long_bonus.h
 
-SRCS		= main.c \
-			  map/args.c \
+CORE_SRCS	= map/args.c \
 			  map/loader.c \
 			  map/validate.c \
 			  map/bfs.c \
-			  gfx/backdrop.c \
 			  gfx/window.c \
 			  gfx/scene.c \
-			  gfx/coin.c \
-			  gfx/hud.c \
 			  game/lifecycle.c \
-			  game/input.c \
-			  game/move.c \
-			  game/loop.c \
-			  game/restart.c \
-			  menu/levels.c \
-			  menu/menu.c \
-			  enemy/init.c \
-			  enemy/patrol.c \
 			  utils/mem.c \
 			  utils/str.c \
 			  utils/io.c
 
-OBJS		= $(addprefix $(BUILD_DIR)/, $(SRCS:.c=.o))
+MAND_SRCS	= $(CORE_SRCS) \
+			  main.c \
+			  game/input.c \
+			  game/move.c
+
+BONUS_SRCS	= $(CORE_SRCS) \
+			  bonus/main_bonus.c \
+			  bonus/backdrop_bonus.c \
+			  bonus/sprites_bonus.c \
+			  bonus/coin_bonus.c \
+			  bonus/hud_bonus.c \
+			  bonus/move_bonus.c \
+			  bonus/input_bonus.c \
+			  bonus/loop_bonus.c \
+			  bonus/restart_bonus.c \
+			  bonus/enemy_init_bonus.c \
+			  bonus/enemy_bonus.c \
+			  bonus/levels_bonus.c \
+			  bonus/menu_bonus.c
+
+MAND_OBJS	= $(addprefix $(BUILD_DIR)/, $(MAND_SRCS:.c=.o))
+BONUS_OBJS	= $(addprefix $(BUILD_DIR)/, $(BONUS_SRCS:.c=.o))
 
 all: $(NAME)
+
+bonus: $(BONUS_NAME)
 
 $(MLX_HDR):
 	@$(RM) $(MLX_DIR)
@@ -53,30 +66,37 @@ $(MLX_LIB): $(MLX_HDR)
 	@cmake -S $(MLX_DIR) -B $(MLX_DIR)/build
 	@$(MAKE) -sC $(MLX_DIR)/build
 
+$(BUILD_DIR)/bonus/%.o: $(SRC_DIR)/bonus/%.c $(B_HEADERS) | $(MLX_HDR)
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $(INC) -c $< -o $@
+
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c $(HEADERS) | $(MLX_HDR)
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(INC) -c $< -o $@
 
-$(NAME): $(MLX_LIB) $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) $(MLX_FLAGS) -o $(NAME)
+$(NAME): $(MLX_LIB) $(MAND_OBJS)
+	$(CC) $(CFLAGS) $(MAND_OBJS) $(MLX_FLAGS) -o $(NAME)
+
+$(BONUS_NAME): $(MLX_LIB) $(BONUS_OBJS)
+	$(CC) $(CFLAGS) $(BONUS_OBJS) $(MLX_FLAGS) -o $(BONUS_NAME)
 
 clean:
 	$(RM) $(BUILD_DIR)
 
 fclean: clean
-	$(RM) $(NAME) $(MLX_DIR)/build
+	$(RM) $(NAME) $(BONUS_NAME) $(MLX_DIR)/build
 
 distclean: fclean
 	$(RM) $(MLX_DIR)
 
 re: fclean all
 
-test: $(NAME)
+test: $(NAME) $(BONUS_NAME)
 	@./tests/run_tests.sh
 
-leak: $(NAME)
+leak: $(BONUS_NAME)
 	valgrind --leak-check=full --show-leak-kinds=all \
 		--errors-for-leak-kinds=all --suppressions=tests/valgrind.supp \
-		./$(NAME) $(MAP)
+		./$(BONUS_NAME) $(MAP)
 
-.PHONY: all clean fclean distclean re test leak
+.PHONY: all bonus clean fclean distclean re test leak

@@ -14,6 +14,7 @@
 # define CONFIG_H
 
 # define GAME_TITLE			"so_long"
+# define GAME_TITLE_BONUS	"so_long (bonus)"
 
 # define TILE_SIZE			32
 # define HUD_HEIGHT			32
@@ -77,7 +78,7 @@
 # define SPR_ENEMY_3		"./textures/enemy/frame_3.png"
 
 # define ERR_PREFIX			"Error"
-# define ERR_ARGS			"Usage: ./so_long [map.ber]"
+# define ERR_ARGS			"Usage: ./so_long <map.ber>"
 # define ERR_EXT			"Map file must have a valid .ber extension"
 # define ERR_OPEN			"Failed to open map file"
 # define ERR_READ			"Failed to read map file"

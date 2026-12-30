@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   levels.c                                           :+:      :+:    :+:   */
+/*   levels_bonus.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "so_long.h"
+#include "so_long_bonus.h"
 
 const char	*level_path(int32_t idx)
 {
@@ -77,8 +77,10 @@ void	level_start(t_game *game, const char *path, int32_t idx)
 	map_validate(game);
 	map_check_path(game);
 	compute_offset(game);
-	gfx_load_sprites(game);
+	gfx_load_base_sprites(game);
+	gfx_load_bonus_sprites(game);
 	gfx_build_scene(game);
+	gfx_place_bonus_player(game);
 	coin_anim_init(game);
 	enemy_init(game);
 	game->state = STATE_PLAYING;

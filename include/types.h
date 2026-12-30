@@ -120,6 +120,7 @@ typedef struct s_game
 	int32_t		menu_cursor;
 	bool		cleared[LEVEL_COUNT];
 	bool		custom_map;
+	bool		bonus_mode;
 	bool		exit_unlocked;
 }	t_game;
 
