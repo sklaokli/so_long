@@ -19,6 +19,8 @@ void	gfx_init_window(t_game *game, int32_t w, int32_t h, const char *title)
 	game->gfx.mlx = mlx_init(w, h, title, false);
 	if (!game->gfx.mlx)
 		game_die(game, ERR_MLX);
+	mlx_set_window_size(game->gfx.mlx, w + 1, h);
+	mlx_set_window_size(game->gfx.mlx, w, h);
 	mlx_set_window_pos(game->gfx.mlx, 0, 0);
 }
 

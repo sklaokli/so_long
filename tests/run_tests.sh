@@ -60,21 +60,21 @@ for BIN in ./so_long ./so_long_bonus; do
 	check_reject "$BIN" "empty file" "empty" "$TMP_EMPTY"
 	check_reject "$BIN" "trailing blank line" "rectangular" "$TMP_TRAIL_NL"
 
-	echo "=== Testing $BIN: invalid maps (maps/invalid/) ==="
-	for map in maps/invalid/*; do
+	echo "=== Testing $BIN: invalid maps (tests/invalid/) ==="
+	for map in tests/invalid/*; do
 		check_reject "$BIN" "$(basename "$map")" "" "$map"
 	done
 
 	echo "=== Testing $BIN: BFS & relative ./ path regressions ==="
-	check_reject "$BIN" "./ blocked collectible" "unreachable" "./maps/invalid/blocked_collectible.ber"
-	check_reject "$BIN" "./ blocked exit" "unreachable" "./maps/invalid/blocked_exit.ber"
-	check_reject "$BIN" "./ blocked player" "unreachable" "./maps/invalid/blocked_player.ber"
+	check_reject "$BIN" "./ blocked collectible" "unreachable" "./tests/invalid/blocked_collectible.ber"
+	check_reject "$BIN" "./ blocked exit" "unreachable" "./tests/invalid/blocked_exit.ber"
+	check_reject "$BIN" "./ blocked player" "unreachable" "./tests/invalid/blocked_player.ber"
 done
 
 echo "=== Mandatory vs Bonus enemy ('X') rules ==="
-for map in maps/levels/08_intro_hall.ber maps/levels/09_crossroads.ber \
-	maps/levels/10_vertical_gauntlet.ber maps/levels/11_twin_courtyards.ber \
-	maps/levels/12_labyrinth.ber maps/levels/13_citadel_vault.ber; do
+for map in maps/08_intro_hall.ber maps/09_crossroads.ber \
+	maps/10_vertical_gauntlet.ber maps/11_twin_courtyards.ber \
+	maps/12_labyrinth.ber maps/13_citadel_vault.ber; do
 	check_reject "./so_long" "mandatory rejects $(basename "$map")" "invalid character" "$map"
 done
 check_reject "./so_long" "mandatory rejects blocked X map" "invalid character" "$TMP_ENEMY_BLK"
@@ -84,11 +84,11 @@ if command -v valgrind >/dev/null 2>&1; then
 	echo "=== Valgrind leak checks on error paths ==="
 	for BIN in ./so_long ./so_long_bonus; do
 		for map in \
-			"./maps/invalid/empty_line_2.ber" \
-			"./maps/invalid/missing_wall_1.ber" \
-			"./maps/invalid/invalid_char_1.ber" \
-			"./maps/invalid/blocked_collectible.ber" \
-			"./maps/invalid/invalid_big.ber" \
+			"./tests/invalid/empty_line_2.ber" \
+			"./tests/invalid/missing_wall_1.ber" \
+			"./tests/invalid/invalid_char_1.ber" \
+			"./tests/invalid/blocked_collectible.ber" \
+			"./tests/invalid/invalid_big.ber" \
 			"$TMP_ENEMY_BLK"; do
 			vg_out=$(valgrind --leak-check=full --show-leak-kinds=all \
 				--errors-for-leak-kinds=all --error-exitcode=42 \

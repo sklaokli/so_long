@@ -31,9 +31,7 @@
 │   ├── types.h           # Core structs (t_map, t_enemy, t_player, t_gfx, t_bfs, t_game)
 │   ├── so_long.h         # Mandatory prototypes
 │   └── so_long_bonus.h   # Bonus-only prototypes
-├── maps/
-│   ├── levels/           # Playable .ber levels (01_minimal..14_massive)
-│   └── invalid/          # Error-handling & BFS regression fixtures
+├── maps/                 # Playable .ber levels (01_minimal..14_massive)
 ├── src/
 │   ├── main.c            # Mandatory entrypoint
 │   ├── map/              # args.c, loader.c, validate.c, bfs.c
@@ -48,6 +46,7 @@
 │   ├── player/           # idle_*, walk0_*, walk1_* for up/down/left/right
 │   └── enemy/            # frame_{0..3}.png (4-frame bouncing patrol sprite)
 └── tests/
+    ├── invalid/          # Error-handling & BFS regression fixtures
     ├── run_tests.sh      # Automated CLI, invalid-map, and Valgrind test suite
     └── valgrind.supp     # Valgrind suppressions for Linux GLFW/GTK/Mesa drivers
 ```
@@ -79,7 +78,7 @@ sudo apt update && sudo apt install cmake libglfw3-dev
 make            # auto-clone MLX42 (v2.4.1) if missing & build ./so_long
 make bonus      # build ./so_long_bonus
 make test       # run CLI, invalid-map, mandatory/bonus & Valgrind suite
-make leak       # run live Valgrind check (optionally MAP=maps/levels/08_intro_hall.ber)
+make leak       # run live Valgrind check (optionally MAP=maps/08_intro_hall.ber)
 make clean      # remove build/
 make fclean     # remove binaries, build/, and lib/MLX42/build
 make distclean  # also remove cloned lib/MLX42
@@ -89,11 +88,11 @@ make distclean  # also remove cloned lib/MLX42
 
 ```bash
 # Mandatory
-./so_long maps/levels/03_basic.ber
+./so_long maps/03_basic.ber
 
 # Bonus (interactive 9-level Campaign Menu or direct map launch)
 ./so_long_bonus
-./so_long_bonus maps/levels/08_intro_hall.ber
+./so_long_bonus maps/08_intro_hall.ber
 ```
 
 ### Controls

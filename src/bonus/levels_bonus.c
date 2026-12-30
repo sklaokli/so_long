@@ -15,22 +15,22 @@
 const char	*level_path(int32_t idx)
 {
 	if (idx == 0)
-		return ("maps/levels/01_minimal.ber");
+		return ("maps/01_minimal.ber");
 	if (idx == 1)
-		return ("maps/levels/03_basic.ber");
+		return ("maps/03_basic.ber");
 	if (idx == 2)
-		return ("maps/levels/05_medium.ber");
+		return ("maps/05_medium.ber");
 	if (idx == 3)
-		return ("maps/levels/08_intro_hall.ber");
+		return ("maps/08_intro_hall.ber");
 	if (idx == 4)
-		return ("maps/levels/09_crossroads.ber");
+		return ("maps/09_crossroads.ber");
 	if (idx == 5)
-		return ("maps/levels/10_vertical_gauntlet.ber");
+		return ("maps/10_vertical_gauntlet.ber");
 	if (idx == 6)
-		return ("maps/levels/11_twin_courtyards.ber");
+		return ("maps/11_twin_courtyards.ber");
 	if (idx == 7)
-		return ("maps/levels/12_labyrinth.ber");
-	return ("maps/levels/13_citadel_vault.ber");
+		return ("maps/12_labyrinth.ber");
+	return ("maps/13_citadel_vault.ber");
 }
 
 const char	*level_name(int32_t idx)
