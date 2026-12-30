@@ -6,16 +6,16 @@
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 01:25:00 by sklaokli          #+#    #+#             */
-/*   Updated: 2026/12/30 01:25:00 by sklaokli         ###   ########.fr       */
+/*   Updated: 2026/12/31 02:45:00 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
-void	gfx_init_window(t_game *game, const char *title)
+void	gfx_init_window(t_game *game)
 {
 	game->gfx.mlx = mlx_init(game->map.width * TILE_SIZE,
-			game->map.height * TILE_SIZE, title, false);
+			game->map.height * TILE_SIZE, GAME_TITLE, false);
 	if (!game->gfx.mlx)
 		game_die(game, ERR_MLX);
 	mlx_set_window_pos(game->gfx.mlx, 0, 0);
@@ -48,15 +48,32 @@ int32_t	gfx_place(t_game *game, mlx_image_t *img, t_point pos, int32_t z)
 	return (idx);
 }
 
-void	gfx_load_base_sprites(t_game *game)
+static void	load_actor_sprites(t_game *game)
+{
+	game->gfx.idle[DIR_UP] = gfx_load_image(game, SPR_IDLE_UP);
+	game->gfx.idle[DIR_DOWN] = gfx_load_image(game, SPR_IDLE_DOWN);
+	game->gfx.idle[DIR_LEFT] = gfx_load_image(game, SPR_IDLE_LEFT);
+	game->gfx.idle[DIR_RIGHT] = gfx_load_image(game, SPR_IDLE_RIGHT);
+	game->gfx.walk0[DIR_UP] = gfx_load_image(game, SPR_WALK0_UP);
+	game->gfx.walk0[DIR_DOWN] = gfx_load_image(game, SPR_WALK0_DOWN);
+	game->gfx.walk0[DIR_LEFT] = gfx_load_image(game, SPR_WALK0_LEFT);
+	game->gfx.walk0[DIR_RIGHT] = gfx_load_image(game, SPR_WALK0_RIGHT);
+	game->gfx.walk1[DIR_UP] = gfx_load_image(game, SPR_WALK1_UP);
+	game->gfx.walk1[DIR_DOWN] = gfx_load_image(game, SPR_WALK1_DOWN);
+	game->gfx.walk1[DIR_LEFT] = gfx_load_image(game, SPR_WALK1_LEFT);
+	game->gfx.walk1[DIR_RIGHT] = gfx_load_image(game, SPR_WALK1_RIGHT);
+	game->gfx.enemy[0] = gfx_load_image(game, SPR_ENEMY_0);
+	game->gfx.enemy[1] = gfx_load_image(game, SPR_ENEMY_1);
+	game->gfx.enemy[2] = gfx_load_image(game, SPR_ENEMY_2);
+	game->gfx.enemy[3] = gfx_load_image(game, SPR_ENEMY_3);
+}
+
+void	gfx_load_sprites(t_game *game)
 {
 	game->gfx.floor = gfx_load_image(game, SPR_FLOOR);
 	game->gfx.wall = gfx_load_image(game, SPR_WALL);
 	game->gfx.coin = gfx_load_image(game, SPR_COIN);
 	game->gfx.exit_closed = gfx_load_image(game, SPR_EXIT_CLOSED);
 	game->gfx.exit_open = gfx_load_image(game, SPR_EXIT_OPEN);
-	game->gfx.idle[DIR_UP] = gfx_load_image(game, SPR_IDLE_UP);
-	game->gfx.idle[DIR_DOWN] = gfx_load_image(game, SPR_IDLE_DOWN);
-	game->gfx.idle[DIR_LEFT] = gfx_load_image(game, SPR_IDLE_LEFT);
-	game->gfx.idle[DIR_RIGHT] = gfx_load_image(game, SPR_IDLE_RIGHT);
+	load_actor_sprites(game);
 }

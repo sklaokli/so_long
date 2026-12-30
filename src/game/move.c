@@ -6,39 +6,36 @@
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 01:25:00 by sklaokli          #+#    #+#             */
-/*   Updated: 2026/12/30 01:25:00 by sklaokli         ###   ########.fr       */
+/*   Updated: 2026/12/31 02:45:00 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
-static t_point	step_point(t_point pos, t_dir dir)
+static bool	next_walkable(t_map *map, t_point pos, t_dir dir, t_point *dst)
 {
-	if (dir == DIR_UP)
-		pos.y--;
-	else if (dir == DIR_DOWN)
-		pos.y++;
-	else if (dir == DIR_LEFT)
-		pos.x--;
-	else if (dir == DIR_RIGHT)
-		pos.x++;
-	return (pos);
-}
-
-static bool	can_enter(t_map *map, t_point dst)
-{
-	if (dst.x < 0 || dst.y < 0 || dst.x >= map->width || dst.y >= map->height)
+	*dst = pos;
+	dst->x += (dir == DIR_RIGHT) - (dir == DIR_LEFT);
+	dst->y += (dir == DIR_DOWN) - (dir == DIR_UP);
+	if (dst->x < 0 || dst->y < 0
+		|| dst->x >= map->width || dst->y >= map->height)
 		return (false);
-	return (map->grid[dst.y][dst.x] != TILE_WALL);
+	return (map->grid[dst->y][dst->x] != TILE_WALL);
 }
 
 static void	collect_coin(t_game *game, t_point dst)
 {
 	int32_t	idx;
+	int32_t	f;
 
 	idx = game->map.coin_idx[dst.y * game->map.width + dst.x];
 	game->map.grid[dst.y][dst.x] = TILE_EMPTY;
-	game->gfx.coin->instances[idx].enabled = false;
+	f = 0;
+	while (f < 4)
+	{
+		game->gfx.coin_anim[f]->instances[idx].enabled = false;
+		f++;
+	}
 	game->player.collected++;
 	if (game->player.collected == game->map.coins)
 	{
@@ -56,12 +53,9 @@ static void	check_win(t_game *game)
 		&& game->player.pos.y == game->map.exit_pos.y)
 	{
 		game->won = true;
-		if (game->bonus_mode)
-		{
-			sl_putstr_fd("Moves: ", STDOUT_FILENO);
-			sl_putnbr_fd(game->player.moves, STDOUT_FILENO);
-			sl_putendl_fd("", STDOUT_FILENO);
-		}
+		sl_putstr_fd("Moves: ", STDOUT_FILENO);
+		sl_putnbr_fd(game->player.moves, STDOUT_FILENO);
+		sl_putendl_fd("", STDOUT_FILENO);
 		sl_putendl_fd("You've won!", STDOUT_FILENO);
 		mlx_close_window(game->gfx.mlx);
 	}
@@ -72,25 +66,18 @@ bool	game_try_move(t_game *game, t_dir dir)
 	t_point	dst;
 
 	game->player.dir = dir;
-	dst = step_point(game->player.pos, dir);
-	if (!can_enter(&game->map, dst))
+	if (!next_walkable(&game->map, game->player.pos, dir, &dst))
 	{
 		gfx_sync_player(game);
 		return (false);
 	}
+	game->player.prev = game->player.pos;
 	game->player.pos = dst;
 	game->player.moves++;
-	if (game->bonus_mode)
-		game->player.anim_timer = ANIM_DURATION;
-	else
-		sl_putnbr_fd(game->player.moves, STDOUT_FILENO);
-	if (game->bonus_mode)
-		game->player.is_moving = true;
-	else
-		sl_putendl_fd("", STDOUT_FILENO);
+	game->player.glide_t = 0.0;
+	game->player.step_parity = !game->player.step_parity;
 	if (game->map.grid[dst.y][dst.x] == TILE_COIN)
 		collect_coin(game, dst);
-	gfx_sync_player(game);
 	check_win(game);
 	return (true);
 }

@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   restart_bonus.c                                    :+:      :+:    :+:   */
+/*   restart.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 01:25:00 by sklaokli          #+#    #+#             */
-/*   Updated: 2026/12/30 01:25:00 by sklaokli         ###   ########.fr       */
+/*   Updated: 2026/12/31 02:45:00 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "so_long_bonus.h"
+#include "so_long.h"
 
 static void	restore_coins(t_game *game)
 {
@@ -24,28 +24,26 @@ static void	restore_coins(t_game *game)
 	{
 		idx = game->map.coin_idx[i];
 		if (idx >= 0)
-		{
 			game->map.grid[i / game->map.width][i % game->map.width]
 				= TILE_COIN;
-			game->gfx.coin->instances[idx].enabled = true;
-		}
 		i++;
 	}
+	coin_anim_reset(game);
 }
 
-void	restart_level(t_game *game)
+void	game_restart(t_game *game)
 {
 	restore_coins(game);
 	game->exit_unlocked = false;
 	game->gfx.exit_closed->instances[0].enabled = true;
 	game->gfx.exit_open->instances[0].enabled = false;
 	game->player.pos = game->map.start;
+	game->player.prev = game->map.start;
 	game->player.dir = DIR_DOWN;
 	game->player.moves = 0;
 	game->player.collected = 0;
-	game->player.anim_timer = 0.0;
-	game->player.move_timer = 0.0;
-	game->player.is_moving = false;
+	game->player.step_parity = 0;
+	game->player.glide_t = 1.0;
 	gfx_sync_player(game);
 	enemy_reset(game);
 	hud_update(game);

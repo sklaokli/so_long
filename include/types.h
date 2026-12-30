@@ -6,7 +6,7 @@
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 01:25:00 by sklaokli          #+#    #+#             */
-/*   Updated: 2026/12/30 01:25:00 by sklaokli         ###   ########.fr       */
+/*   Updated: 2026/12/31 02:40:00 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,7 @@ typedef struct s_map
 typedef struct s_enemy
 {
 	t_point	start;
+	t_point	prev;
 	t_point	pos;
 	t_dir	dir;
 }	t_enemy;
@@ -55,12 +56,12 @@ typedef struct s_enemy
 typedef struct s_player
 {
 	t_point	pos;
+	t_point	prev;
 	t_dir	dir;
 	int32_t	moves;
 	int32_t	collected;
-	double	anim_timer;
-	double	move_timer;
-	bool	is_moving;
+	int32_t	step_parity;
+	double	glide_t;
 }	t_player;
 
 typedef struct s_gfx
@@ -69,11 +70,13 @@ typedef struct s_gfx
 	mlx_image_t	*floor;
 	mlx_image_t	*wall;
 	mlx_image_t	*coin;
+	mlx_image_t	*coin_anim[4];
 	mlx_image_t	*exit_closed;
 	mlx_image_t	*exit_open;
 	mlx_image_t	*idle[4];
-	mlx_image_t	*move[4];
-	mlx_image_t	*enemy[2];
+	mlx_image_t	*walk0[4];
+	mlx_image_t	*walk1[4];
+	mlx_image_t	*enemy[4];
 	mlx_image_t	*hud;
 }	t_gfx;
 
@@ -93,11 +96,12 @@ typedef struct s_game
 	t_player	player;
 	t_gfx		gfx;
 	t_enemy		*enemies;
+	double		coin_anim_timer;
 	double		enemy_step_timer;
 	double		enemy_anim_timer;
+	int32_t		coin_frame;
 	int32_t		enemy_frame;
 	bool		exit_unlocked;
-	bool		bonus_mode;
 	bool		won;
 	bool		lost;
 }	t_game;

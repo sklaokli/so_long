@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   enemy_bonus.c                                      :+:      :+:    :+:   */
+/*   patrol.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 02:25:00 by sklaokli          #+#    #+#             */
-/*   Updated: 2026/12/31 02:25:00 by sklaokli         ###   ########.fr       */
+/*   Updated: 2026/12/31 02:45:00 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "so_long_bonus.h"
+#include "so_long.h"
 
 static bool	enemy_can_enter(t_game *game, t_point dst, int32_t self)
 {
@@ -40,6 +40,7 @@ static void	step_enemy(t_game *game, int32_t idx)
 	t_dir	dir;
 	int32_t	tries;
 
+	game->enemies[idx].prev = game->enemies[idx].pos;
 	dir = game->enemies[idx].dir;
 	tries = 0;
 	while (tries < 2)
@@ -58,23 +59,29 @@ static void	step_enemy(t_game *game, int32_t idx)
 	}
 }
 
-static void	sync_enemies(t_game *game)
+static void	sync_enemies(t_game *game, double t)
 {
 	int32_t	i;
+	int32_t	f;
 	int32_t	px;
 	int32_t	py;
 
 	i = 0;
 	while (i < game->map.enemies)
 	{
-		px = game->enemies[i].pos.x * TILE_SIZE;
-		py = game->enemies[i].pos.y * TILE_SIZE;
-		game->gfx.enemy[0]->instances[i].x = px;
-		game->gfx.enemy[0]->instances[i].y = py;
-		game->gfx.enemy[0]->instances[i].enabled = (game->enemy_frame == 0);
-		game->gfx.enemy[1]->instances[i].x = px;
-		game->gfx.enemy[1]->instances[i].y = py;
-		game->gfx.enemy[1]->instances[i].enabled = (game->enemy_frame == 1);
+		px = (int32_t)((game->enemies[i].prev.x + (game->enemies[i].pos.x
+						- game->enemies[i].prev.x) * t) * TILE_SIZE);
+		py = (int32_t)((game->enemies[i].prev.y + (game->enemies[i].pos.y
+						- game->enemies[i].prev.y) * t) * TILE_SIZE);
+		f = 0;
+		while (f < 4)
+		{
+			game->gfx.enemy[f]->instances[i].x = px;
+			game->gfx.enemy[f]->instances[i].y = py;
+			game->gfx.enemy[f]->instances[i].enabled
+				= (f == (game->enemy_frame + i) % 4);
+			f++;
+		}
 		i++;
 	}
 }
@@ -105,28 +112,27 @@ bool	enemy_check_hit(t_game *game)
 void	enemy_update(t_game *game)
 {
 	int32_t	i;
-	bool	dirty;
+	double	t;
 
 	if (game->map.enemies <= 0 || game->won || game->lost)
 		return ;
-	dirty = false;
 	game->enemy_anim_timer += game->gfx.mlx->delta_time;
 	if (game->enemy_anim_timer >= ENEMY_ANIM_TIME)
 	{
-		game->enemy_anim_timer = 0.0;
-		game->enemy_frame = !game->enemy_frame;
-		dirty = true;
+		game->enemy_anim_timer -= ENEMY_ANIM_TIME;
+		game->enemy_frame = (game->enemy_frame + 1) % 4;
 	}
 	game->enemy_step_timer += game->gfx.mlx->delta_time;
 	if (game->enemy_step_timer >= ENEMY_STEP_TIME)
 	{
-		game->enemy_step_timer = 0.0;
+		game->enemy_step_timer -= ENEMY_STEP_TIME;
 		i = 0;
 		while (i < game->map.enemies)
 			step_enemy(game, i++);
-		dirty = true;
 	}
-	if (dirty)
-		sync_enemies(game);
+	t = game->enemy_step_timer / ENEMY_STEP_TIME;
+	if (t > 1.0)
+		t = 1.0;
+	sync_enemies(game, t);
 	enemy_check_hit(game);
 }

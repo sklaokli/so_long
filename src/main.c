@@ -6,7 +6,7 @@
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 01:25:00 by sklaokli          #+#    #+#             */
-/*   Updated: 2026/12/30 01:25:00 by sklaokli         ###   ########.fr       */
+/*   Updated: 2026/12/31 02:45:00 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,12 +26,16 @@ int	main(int argc, char *argv[])
 {
 	t_game	game;
 
-	game_init(&game, false);
+	game_init(&game);
 	prepare_level(&game, argc, argv);
-	gfx_init_window(&game, GAME_TITLE);
-	gfx_load_base_sprites(&game);
+	gfx_init_window(&game);
+	gfx_load_sprites(&game);
 	gfx_build_scene(&game);
-	mlx_key_hook(game.gfx.mlx, &mandatory_key_hook, &game);
+	coin_anim_init(&game);
+	enemy_init(&game);
+	hud_update(&game);
+	mlx_key_hook(game.gfx.mlx, &game_key_hook, &game);
+	mlx_loop_hook(game.gfx.mlx, &game_loop_hook, &game);
 	mlx_loop(game.gfx.mlx);
 	game_destroy(&game);
 	return (EXIT_SUCCESS);

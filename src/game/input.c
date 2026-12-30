@@ -6,7 +6,7 @@
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 01:25:00 by sklaokli          #+#    #+#             */
-/*   Updated: 2026/12/30 01:25:00 by sklaokli         ###   ########.fr       */
+/*   Updated: 2026/12/31 02:45:00 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static bool	key_to_dir(keys_t key, t_dir *dir)
 	return (true);
 }
 
-void	mandatory_key_hook(mlx_key_data_t key, void *param)
+void	game_key_hook(mlx_key_data_t key, void *param)
 {
 	t_game	*game;
 	t_dir	dir;
@@ -40,6 +40,13 @@ void	mandatory_key_hook(mlx_key_data_t key, void *param)
 		mlx_close_window(game->gfx.mlx);
 		return ;
 	}
-	if (key_to_dir(key.key, &dir))
-		game_try_move(game, dir);
+	if (key.key == MLX_KEY_R)
+	{
+		game_restart(game);
+		return ;
+	}
+	if (game->player.glide_t < 0.65 || !key_to_dir(key.key, &dir))
+		return ;
+	if (game_try_move(game, dir) && !game->won && !enemy_check_hit(game))
+		hud_update(game);
 }

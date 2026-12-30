@@ -6,17 +6,17 @@
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 01:25:00 by sklaokli          #+#    #+#             */
-/*   Updated: 2026/12/30 01:25:00 by sklaokli         ###   ########.fr       */
+/*   Updated: 2026/12/31 02:45:00 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
-void	game_init(t_game *game, bool bonus_mode)
+void	game_init(t_game *game)
 {
 	sl_bzero(game, sizeof(t_game));
 	game->player.dir = DIR_DOWN;
-	game->bonus_mode = bonus_mode;
+	game->player.glide_t = 1.0;
 }
 
 void	game_destroy(t_game *game)

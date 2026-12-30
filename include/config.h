@@ -6,7 +6,7 @@
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 01:25:00 by sklaokli          #+#    #+#             */
-/*   Updated: 2026/12/30 01:25:00 by sklaokli         ###   ########.fr       */
+/*   Updated: 2026/12/31 02:40:00 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,15 @@
 # define CONFIG_H
 
 # define GAME_TITLE			"so_long"
-# define GAME_TITLE_BONUS	"so_long (bonus)"
 
 # define TILE_SIZE			32
 # define MAX_MAP_WIDTH		121
 # define MAX_MAP_HEIGHT		65
 # define READ_BUF_SIZE		4096
-# define MOVE_COOLDOWN		0.12
-# define ANIM_DURATION		0.07
-# define ENEMY_STEP_TIME	0.35
-# define ENEMY_ANIM_TIME	0.22
+# define MOVE_COOLDOWN		0.13
+# define COIN_ANIM_TIME		0.16
+# define ENEMY_STEP_TIME	0.34
+# define ENEMY_ANIM_TIME	0.11
 
 # define Z_FLOOR			0
 # define Z_WALL				1
@@ -42,22 +41,33 @@
 
 # define SPR_FLOOR			"./textures/tiles/floor.png"
 # define SPR_WALL			"./textures/tiles/wall.png"
-# define SPR_COIN			"./textures/tiles/collectible.png"
 # define SPR_EXIT_CLOSED	"./textures/tiles/exit_closed.png"
 # define SPR_EXIT_OPEN		"./textures/tiles/exit_open.png"
+
+# define SPR_COIN			"./textures/collectible/frame_0.png"
+# define SPR_COIN_1			"./textures/collectible/frame_1.png"
+# define SPR_COIN_2			"./textures/collectible/frame_2.png"
+# define SPR_COIN_3			"./textures/collectible/frame_3.png"
 
 # define SPR_IDLE_UP		"./textures/player/idle_up.png"
 # define SPR_IDLE_DOWN		"./textures/player/idle_down.png"
 # define SPR_IDLE_LEFT		"./textures/player/idle_left.png"
 # define SPR_IDLE_RIGHT		"./textures/player/idle_right.png"
 
-# define SPR_MOVE_UP		"./textures/player/move_up.png"
-# define SPR_MOVE_DOWN		"./textures/player/move_down.png"
-# define SPR_MOVE_LEFT		"./textures/player/move_left.png"
-# define SPR_MOVE_RIGHT		"./textures/player/move_right.png"
+# define SPR_WALK0_UP		"./textures/player/walk0_up.png"
+# define SPR_WALK0_DOWN		"./textures/player/walk0_down.png"
+# define SPR_WALK0_LEFT		"./textures/player/walk0_left.png"
+# define SPR_WALK0_RIGHT	"./textures/player/walk0_right.png"
+
+# define SPR_WALK1_UP		"./textures/player/walk1_up.png"
+# define SPR_WALK1_DOWN		"./textures/player/walk1_down.png"
+# define SPR_WALK1_LEFT		"./textures/player/walk1_left.png"
+# define SPR_WALK1_RIGHT	"./textures/player/walk1_right.png"
 
 # define SPR_ENEMY_0		"./textures/enemy/frame_0.png"
 # define SPR_ENEMY_1		"./textures/enemy/frame_1.png"
+# define SPR_ENEMY_2		"./textures/enemy/frame_2.png"
+# define SPR_ENEMY_3		"./textures/enemy/frame_3.png"
 
 # define ERR_PREFIX			"Error"
 # define ERR_ARGS			"Usage: ./so_long <map.ber>"

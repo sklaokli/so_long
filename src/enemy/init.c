@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   enemy_init_bonus.c                                 :+:      :+:    :+:   */
+/*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sklaokli <sklaokli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 02:25:00 by sklaokli          #+#    #+#             */
-/*   Updated: 2026/12/31 02:25:00 by sklaokli         ###   ########.fr       */
+/*   Updated: 2026/12/31 02:45:00 by sklaokli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "so_long_bonus.h"
+#include "so_long.h"
 
 static bool	is_open_tile(t_game *game, int32_t x, int32_t y)
 {
@@ -37,14 +37,20 @@ static t_dir	pick_patrol_dir(t_game *game, t_point p)
 
 static void	spawn_enemy(t_game *game, int32_t idx, t_point p)
 {
+	int32_t	f;
 	int32_t	inst;
 
 	game->enemies[idx].start = p;
+	game->enemies[idx].prev = p;
 	game->enemies[idx].pos = p;
 	game->map.grid[p.y][p.x] = TILE_EMPTY;
-	gfx_place(game, game->gfx.enemy[0], p, Z_ENEMY);
-	inst = gfx_place(game, game->gfx.enemy[1], p, Z_ENEMY);
-	game->gfx.enemy[1]->instances[inst].enabled = false;
+	f = 0;
+	while (f < 4)
+	{
+		inst = gfx_place(game, game->gfx.enemy[f], p, Z_ENEMY);
+		game->gfx.enemy[f]->instances[inst].enabled = (f == 0);
+		f++;
+	}
 }
 
 void	enemy_init(t_game *game)
@@ -77,8 +83,7 @@ void	enemy_init(t_game *game)
 void	enemy_reset(t_game *game)
 {
 	int32_t	i;
-	int32_t	px;
-	int32_t	py;
+	int32_t	f;
 
 	game->enemy_step_timer = 0.0;
 	game->enemy_anim_timer = 0.0;
@@ -87,16 +92,19 @@ void	enemy_reset(t_game *game)
 	i = 0;
 	while (i < game->map.enemies)
 	{
+		game->enemies[i].prev = game->enemies[i].start;
 		game->enemies[i].pos = game->enemies[i].start;
 		game->enemies[i].dir = pick_patrol_dir(game, game->enemies[i].pos);
-		px = game->enemies[i].pos.x * TILE_SIZE;
-		py = game->enemies[i].pos.y * TILE_SIZE;
-		game->gfx.enemy[0]->instances[i].x = px;
-		game->gfx.enemy[0]->instances[i].y = py;
-		game->gfx.enemy[0]->instances[i].enabled = true;
-		game->gfx.enemy[1]->instances[i].x = px;
-		game->gfx.enemy[1]->instances[i].y = py;
-		game->gfx.enemy[1]->instances[i].enabled = false;
+		f = 0;
+		while (f < 4)
+		{
+			game->gfx.enemy[f]->instances[i].x = game->enemies[i].pos.x
+				* TILE_SIZE;
+			game->gfx.enemy[f]->instances[i].y = game->enemies[i].pos.y
+				* TILE_SIZE;
+			game->gfx.enemy[f]->instances[i].enabled = (f == 0);
+			f++;
+		}
 		i++;
 	}
 }
